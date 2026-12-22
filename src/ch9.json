@@ -1,0 +1,571 @@
+[
+  {
+    "id": "test-z1",
+    "topic": "Mean test · z",
+    "title": "Bottling line",
+    "prompt": "A plant takes a random sample of 64 independent fills. The mean is 497 mL. Fills are normal with known population standard deviation 12 mL. At the 5% level, is the line delivering less than 500 mL on average?",
+    "given": "α = 0.05 · One-tail z cutoffs are −1.645 and +1.645.",
+    "why": "The population spread is known. A shortfall puts the rejection region in the left tail.",
+    "formulas": [
+      [
+        "Standard error",
+        "SE=\\frac{\\sigma}{\\sqrt{n}}"
+      ],
+      [
+        "Statistic",
+        "z=\\frac{\\bar{x}-\\mu_0}{SE}"
+      ],
+      [
+        "Reject if",
+        "z<-z_{1-\\alpha}"
+      ]
+    ],
+    "fields": [
+      [
+        "Alternative",
+        "μ < 500",
+        [
+          "μ < 500",
+          "μ > 500",
+          "μ ≠ 500"
+        ]
+      ],
+      [
+        "Standard error",
+        1.5,
+        0.0051
+      ],
+      [
+        "z statistic",
+        -2,
+        0.0051
+      ],
+      [
+        "Decision",
+        "Reject H₀",
+        [
+          "Reject H₀",
+          "Fail to reject H₀"
+        ]
+      ]
+    ],
+    "steps": [
+      "H₀ is μ ≥ 500 and H₁ is μ < 500. Use the boundary 500 in the calculation.",
+      "SE = 12 / √64 = 1.5 mL.",
+      "z = (497 − 500) / 1.5 = −2. The value is below −1.645, so reject H₀."
+    ],
+    "interpret": "The sample provides evidence at the 5% level that the mean fill is below 500 mL."
+  },
+  {
+    "id": "test-z2",
+    "topic": "Mean test · z",
+    "title": "Electricity bills",
+    "prompt": "A random sample of 100 independent household bills averages $83.60. The population standard deviation is known to be $20. Use a p-value to test whether the mean differs from $80 at the 5% level.",
+    "given": "α = 0.05 · Φ(1.80) = 0.9641, the area to the left of 1.80.",
+    "why": "Both higher and lower bills would count as a difference. Double the area beyond the absolute z statistic.",
+    "formulas": [
+      [
+        "Standard error",
+        "SE=\\frac{\\sigma}{\\sqrt{n}}"
+      ],
+      [
+        "Statistic",
+        "z=\\frac{\\bar{x}-\\mu_0}{SE}"
+      ],
+      [
+        "Two-sided p-value",
+        "p=2\\left[1-\\Phi(|z|)\\right]"
+      ],
+      [
+        "Reject if",
+        "p\\text{-value}\\leq\\alpha"
+      ]
+    ],
+    "fields": [
+      [
+        "Alternative",
+        "μ ≠ 80",
+        [
+          "μ < 80",
+          "μ > 80",
+          "μ ≠ 80"
+        ]
+      ],
+      [
+        "Standard error",
+        2,
+        0.0051
+      ],
+      [
+        "z statistic",
+        1.8,
+        0.0051
+      ],
+      [
+        "p-value",
+        0.0718,
+        0.00051,
+        true
+      ],
+      [
+        "Decision",
+        "Fail to reject H₀",
+        [
+          "Reject H₀",
+          "Fail to reject H₀"
+        ]
+      ]
+    ],
+    "steps": [
+      "H₀ is μ = 80 and H₁ is μ ≠ 80.",
+      "SE = 20 / √100 = 2. Then z = (83.60 − 80) / 2 = 1.80.",
+      "The right tail is 1 − 0.9641 = 0.0359. Both tails total 2 × 0.0359 = 0.0718.",
+      "Since 0.0718 > 0.05, fail to reject H₀."
+    ],
+    "interpret": "At the 5% level, the sample gives insufficient evidence that the population mean bill differs from $80."
+  },
+  {
+    "id": "test-t1",
+    "topic": "Mean test · t",
+    "title": "Waiting for a bus",
+    "prompt": "For 16 independent, randomly sampled trips, the mean wait is 12.2 minutes and the sample standard deviation is 4 minutes. Assume normal waiting times and unknown population spread. Is the mean wait above 10 minutes at the 5% level?",
+    "given": "α = 0.05 · At 15 df, the upper 5% t cutoff is 1.753.",
+    "why": "Estimate the spread using the sample. A longer wait points to the right tail.",
+    "formulas": [
+      [
+        "Standard error",
+        "SE=\\frac{s}{\\sqrt{n}}"
+      ],
+      [
+        "Degrees of freedom",
+        "df=n-1"
+      ],
+      [
+        "Statistic",
+        "t=\\frac{\\bar{x}-\\mu_0}{SE}"
+      ],
+      [
+        "Reject if",
+        "t>t_{1-\\alpha,df}"
+      ]
+    ],
+    "fields": [
+      [
+        "Alternative",
+        "μ > 10",
+        [
+          "μ < 10",
+          "μ > 10",
+          "μ ≠ 10"
+        ]
+      ],
+      [
+        "Degrees of freedom",
+        15,
+        0
+      ],
+      [
+        "Standard error",
+        1,
+        0.0051
+      ],
+      [
+        "t statistic",
+        2.2,
+        0.0051
+      ],
+      [
+        "Decision",
+        "Reject H₀",
+        [
+          "Reject H₀",
+          "Fail to reject H₀"
+        ]
+      ]
+    ],
+    "steps": [
+      "H₀ is μ ≤ 10 and H₁ is μ > 10.",
+      "Use 16 − 1 = 15 degrees of freedom. SE = 4 / √16 = 1 minute.",
+      "t = (12.2 − 10) / 1 = 2.2. This exceeds 1.753, so reject H₀."
+    ],
+    "interpret": "There is evidence at the 5% level that passengers wait more than 10 minutes on average."
+  },
+  {
+    "id": "test-t2",
+    "topic": "Mean test · t",
+    "title": "Brew time",
+    "prompt": "A random sample of 25 independent brews averages 124 seconds with a sample standard deviation of 10 seconds. Brew times are normal and the population spread is unknown. At the 5% level, has the mean changed from 120 seconds?",
+    "given": "α = 0.05 · At 24 df, the upper 5% and 2.5% t cutoffs are 1.711 and 2.064.",
+    "why": "A change can go either way. Split the significance level across the two tails.",
+    "formulas": [
+      [
+        "Standard error",
+        "SE=\\frac{s}{\\sqrt{n}}"
+      ],
+      [
+        "Degrees of freedom",
+        "df=n-1"
+      ],
+      [
+        "Statistic",
+        "t=\\frac{\\bar{x}-\\mu_0}{SE}"
+      ],
+      [
+        "Reject if",
+        "|t|>t_{1-\\alpha/2,df}"
+      ]
+    ],
+    "fields": [
+      [
+        "Alternative",
+        "μ ≠ 120",
+        [
+          "μ < 120",
+          "μ > 120",
+          "μ ≠ 120"
+        ]
+      ],
+      [
+        "Standard error",
+        2,
+        0.0051
+      ],
+      [
+        "Positive critical t",
+        2.064,
+        0.0051
+      ],
+      [
+        "t statistic",
+        2,
+        0.0051
+      ],
+      [
+        "Decision",
+        "Fail to reject H₀",
+        [
+          "Reject H₀",
+          "Fail to reject H₀"
+        ]
+      ]
+    ],
+    "steps": [
+      "H₀ is μ = 120 and H₁ is μ ≠ 120.",
+      "Use 25 − 1 = 24 degrees of freedom. Each tail has 0.05 / 2 = 0.025, so the cutoffs are ±2.064.",
+      "SE = 10 / √25 = 2 seconds. Then t = (124 − 120) / 2 = 2.",
+      "The absolute statistic is below 2.064. Fail to reject H₀."
+    ],
+    "interpret": "At the 5% level, we lack sufficient evidence of a change in mean brew time."
+  },
+  {
+    "id": "test-prop1",
+    "topic": "Proportion test",
+    "title": "Campus lockers",
+    "prompt": "In an independent random sample of 400 students, 220 support installing lockers. At the 5% level, does a majority of all students support the plan?",
+    "given": "α = 0.05 · Upper 5% z cutoff = 1.645.",
+    "why": "A majority means more than half. Use the share claimed at the null boundary to calculate the standard error.",
+    "formulas": [
+      [
+        "Sample share",
+        "\\hat p=\\frac{x}{n}"
+      ],
+      [
+        "Null standard error",
+        "SE_0=\\sqrt{\\frac{p_0(1-p_0)}{n}}"
+      ],
+      [
+        "Statistic",
+        "z=\\frac{\\hat p-p_0}{SE_0}"
+      ],
+      [
+        "Reject if",
+        "z>z_{1-\\alpha}"
+      ]
+    ],
+    "fields": [
+      [
+        "Alternative",
+        "p > 0.50",
+        [
+          "p < 0.50",
+          "p > 0.50",
+          "p ≠ 0.50"
+        ]
+      ],
+      [
+        "Sample share",
+        0.55,
+        0.00051,
+        true
+      ],
+      [
+        "Null standard error",
+        0.025,
+        0.00051,
+        true
+      ],
+      [
+        "z statistic",
+        2,
+        0.0051
+      ],
+      [
+        "Decision",
+        "Reject H₀",
+        [
+          "Reject H₀",
+          "Fail to reject H₀"
+        ]
+      ]
+    ],
+    "steps": [
+      "H₀ is p ≤ 0.50 and H₁ is p > 0.50. Under the boundary value we expect 200 supporters and 200 others.",
+      "The sample share is 220 / 400 = 0.55. SE₀ = √(0.50 × 0.50 / 400) = 0.025.",
+      "z = (0.55 − 0.50) / 0.025 = 2. Since 2 > 1.645, reject H₀."
+    ],
+    "interpret": "At the 5% level, the survey supports the claim that more than half of all students favor lockers."
+  },
+  {
+    "id": "test-prop2",
+    "topic": "Proportion test",
+    "title": "Free trials",
+    "prompt": "Of 400 independent, randomly sampled trial users, 68 became paying customers. At the 5% level, use a p-value to test whether the conversion rate has fallen below 20%.",
+    "given": "α = 0.05 · Φ(1.50) = 0.9332, the area to the left of 1.50.",
+    "why": "A fall is a lower-tail event. For a negative z, use symmetry to turn the supplied positive table entry into a left-tail area.",
+    "formulas": [
+      [
+        "Sample share",
+        "\\hat p=\\frac{x}{n}"
+      ],
+      [
+        "Null standard error",
+        "SE_0=\\sqrt{\\frac{p_0(1-p_0)}{n}}"
+      ],
+      [
+        "Statistic",
+        "z=\\frac{\\hat p-p_0}{SE_0}"
+      ],
+      [
+        "Left-tail p-value",
+        "p\\text{-value}=\\Phi(z)"
+      ],
+      [
+        "Reject if",
+        "p\\text{-value}\\leq\\alpha"
+      ]
+    ],
+    "fields": [
+      [
+        "Sample share",
+        0.17,
+        0.00051,
+        true
+      ],
+      [
+        "Null standard error",
+        0.02,
+        0.00051,
+        true
+      ],
+      [
+        "z statistic",
+        -1.5,
+        0.0051
+      ],
+      [
+        "p-value",
+        0.0668,
+        0.00051,
+        true
+      ],
+      [
+        "Decision",
+        "Fail to reject H₀",
+        [
+          "Reject H₀",
+          "Fail to reject H₀"
+        ]
+      ]
+    ],
+    "steps": [
+      "H₀ is p ≥ 0.20 and H₁ is p < 0.20. At the boundary the expected counts are 80 and 320.",
+      "The sample share is 68 / 400 = 0.17. SE₀ = √(0.20 × 0.80 / 400) = 0.02.",
+      "z = (0.17 − 0.20) / 0.02 = −1.50. The left tail is Φ(−1.50) = 1 − 0.9332 = 0.0668.",
+      "Since 0.0668 > 0.05, fail to reject H₀."
+    ],
+    "interpret": "There is insufficient evidence at the 5% level that the conversion rate has fallen below 20%."
+  },
+  {
+    "id": "test-var1",
+    "topic": "Variance test",
+    "title": "Parcel weights",
+    "prompt": "A random sample of 21 independent parcel weights has a sample standard deviation of 6 g. Assume normal weights. At the 5% level, has the population standard deviation exceeded 4 g?",
+    "given": "α = 0.05 · At 20 df, the upper 5% χ² cutoff is 31.410.",
+    "why": "A variance test uses squared standard deviations. More variability points to the right tail.",
+    "formulas": [
+      [
+        "Degrees of freedom",
+        "df=n-1"
+      ],
+      [
+        "Statistic",
+        "\\chi^2=\\frac{(n-1)s^2}{\\sigma_0^2}"
+      ],
+      [
+        "Reject if",
+        "\\chi^2>\\chi^2_{1-\\alpha,df}"
+      ]
+    ],
+    "fields": [
+      [
+        "Degrees of freedom",
+        20,
+        0
+      ],
+      [
+        "Sample variance",
+        36,
+        0.005
+      ],
+      [
+        "Null variance",
+        16,
+        0.005
+      ],
+      [
+        "χ² statistic",
+        45,
+        0.0051
+      ],
+      [
+        "Decision",
+        "Reject H₀",
+        [
+          "Reject H₀",
+          "Fail to reject H₀"
+        ]
+      ]
+    ],
+    "steps": [
+      "H₀ is σ² ≤ 16 and H₁ is σ² > 16. These are the variance versions of the 4 g standard deviation threshold.",
+      "Use 21 − 1 = 20 degrees of freedom. The sample variance is 6² = 36 g² and the boundary variance is 4² = 16 g².",
+      "χ² = 20 × 36 / 16 = 45. This exceeds 31.410, so reject H₀."
+    ],
+    "interpret": "The data provide evidence at the 5% level that the population standard deviation exceeds 4 g."
+  },
+  {
+    "id": "test-var2",
+    "topic": "Variance test",
+    "title": "Packing times",
+    "prompt": "A random sample of 16 independent packing times has a sample variance of 6.4 min². Assume packing times are normal. At the 5% level, is the population variance different from 16 min²?",
+    "given": "α = 0.05 · At 15 df, χ² cutoffs with 2.5% in each tail are 6.262 and 27.488.",
+    "why": "The numbers are already variances. A change in either direction matters, and the two chi-square cutoffs are asymmetric.",
+    "formulas": [
+      [
+        "Degrees of freedom",
+        "df=n-1"
+      ],
+      [
+        "Statistic",
+        "\\chi^2=\\frac{(n-1)s^2}{\\sigma_0^2}"
+      ],
+      [
+        "Reject outside",
+        "[\\chi^2_{\\alpha/2,df},\\ \\chi^2_{1-\\alpha/2,df}]"
+      ]
+    ],
+    "fields": [
+      [
+        "Alternative",
+        "σ² ≠ 16",
+        [
+          "σ² < 16",
+          "σ² > 16",
+          "σ² ≠ 16"
+        ]
+      ],
+      [
+        "Degrees of freedom",
+        15,
+        0
+      ],
+      [
+        "χ² statistic",
+        6,
+        0.0051
+      ],
+      [
+        "Decision",
+        "Reject H₀",
+        [
+          "Reject H₀",
+          "Fail to reject H₀"
+        ]
+      ]
+    ],
+    "steps": [
+      "H₀ is σ² = 16 and H₁ is σ² ≠ 16.",
+      "Use 16 − 1 = 15 degrees of freedom. Each tail gets 0.05 / 2 = 0.025.",
+      "χ² = 15 × 6.4 / 16 = 6. This is below the lower cutoff of 6.262, so reject H₀."
+    ],
+    "interpret": "At the 5% level, the sample provides evidence that the population variance differs from 16 min². The sample points toward less variability."
+  },
+  {
+    "id": "test-power",
+    "topic": "Errors and power",
+    "title": "Queue alarm",
+    "prompt": "A café tests H₀ that the mean wait is at most 6 minutes against H₁ that it exceeds 6. The 5% test triggers an alarm when it rejects H₀. At a true mean of 7 minutes, it stays silent 18% of the time. Classify a false alarm and a missed increase, then calculate the miss probability and power at 7 minutes.",
+    "given": "α = 0.05 · An alarm means rejection.",
+    "why": "Power measures how often the test detects a specific real increase. A detection and a miss exhaust the possibilities at that increased mean.",
+    "formulas": [
+      [
+        "Type I",
+        "\\alpha=P(\\text{reject}\\mid H_0\\text{ at boundary})"
+      ],
+      [
+        "Type II",
+        "\\beta=P(\\text{fail to reject}\\mid\\mu=7)"
+      ],
+      [
+        "Power",
+        "1-\\beta"
+      ]
+    ],
+    "fields": [
+      [
+        "False alarm",
+        "Type I",
+        [
+          "Type I",
+          "Type II"
+        ]
+      ],
+      [
+        "Missed increase",
+        "Type II",
+        [
+          "Type I",
+          "Type II"
+        ]
+      ],
+      [
+        "Miss probability β",
+        0.18,
+        0.00051,
+        true
+      ],
+      [
+        "Power",
+        0.82,
+        0.00051,
+        true
+      ]
+    ],
+    "steps": [
+      "H₀ is μ ≤ 6 and H₁ is μ > 6. A false alarm rejects a true null, a Type I error.",
+      "Missing a real increase means failing to reject a false null, a Type II error.",
+      "At μ = 7 the miss probability is β = 0.18. Power = 1 − 0.18 = 0.82."
+    ],
+    "interpret": "If the true mean is 7 minutes, the test detects the increase about 82% of the time."
+  }
+]

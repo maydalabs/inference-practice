@@ -1,0 +1,499 @@
+[
+  {
+    "id": "transit",
+    "topic": "One proportion",
+    "title": "The transit pass",
+    "prompt": "A university randomly surveys 400 students. Of these, 240 say they would buy a discounted monthly transit pass. Construct and interpret a 95% confidence interval for the true proportion of students who would buy the pass.",
+    "given": "95% confidence · z* = 1.960",
+    "why": "Count the “yes” responses as x and everyone surveyed as n. The sample share estimates the population proportion.",
+    "formulas": [
+      [
+        "Sample proportion",
+        "\\hat p=\\frac{x}{n}"
+      ],
+      [
+        "Standard error",
+        "SE=\\sqrt{\\frac{\\hat p(1-\\hat p)}{n}}"
+      ],
+      [
+        "Margin of error",
+        "ME=z^*SE"
+      ],
+      [
+        "Interval",
+        "\\hat p\\pm ME"
+      ]
+    ],
+    "fields": [
+      [
+        "Sample proportion",
+        0.6,
+        0.00055,
+        true
+      ],
+      [
+        "Standard error",
+        0.0244949,
+        0.00055,
+        true
+      ],
+      [
+        "Margin of error",
+        0.04801,
+        0.00055,
+        true
+      ],
+      [
+        "Lower limit",
+        0.55199,
+        0.00055,
+        true
+      ],
+      [
+        "Upper limit",
+        0.64801,
+        0.00055,
+        true
+      ]
+    ],
+    "steps": [
+      "240 of 400 say yes. The sample proportion is 240 / 400 = 0.60.",
+      "SE = √(0.60 × 0.40 / 400) ≈ 0.024495.",
+      "ME = 1.960 × 0.024495 ≈ 0.04801.",
+      "0.60 ± 0.04801 gives 0.55199 to 0.64801."
+    ],
+    "interpret": "We are 95% confident that between 55.20% and 64.80% of students at this university would buy the pass."
+  },
+  {
+    "id": "parcel-mean",
+    "topic": "One mean · z",
+    "title": "Parcel delivery times",
+    "prompt": "A random sample of 100 deliveries has a mean travel time of 115 minutes. The population standard deviation is known to be 30 minutes. Estimate the true mean delivery time with a 95% confidence interval.",
+    "given": "95% confidence · z* = 1.960",
+    "why": "The population standard deviation is known. Use it to find the standard error of the sample mean.",
+    "formulas": [
+      [
+        "Standard error",
+        "SE=\\frac{\\sigma}{\\sqrt n}"
+      ],
+      [
+        "Margin of error",
+        "ME=z^*SE"
+      ],
+      [
+        "Interval",
+        "\\bar x\\pm ME"
+      ]
+    ],
+    "fields": [
+      [
+        "Standard error",
+        3,
+        0.00501
+      ],
+      [
+        "Margin of error",
+        5.88,
+        0.00501
+      ],
+      [
+        "Lower limit",
+        109.12,
+        0.00501
+      ],
+      [
+        "Upper limit",
+        120.88,
+        0.00501
+      ]
+    ],
+    "steps": [
+      "SE = 30 / √100 = 3 minutes.",
+      "ME = 1.960 × 3 = 5.88 minutes.",
+      "115 − 5.88 = 109.12 and 115 + 5.88 = 120.88."
+    ],
+    "interpret": "We are 95% confident that the true mean delivery time is between 109.12 and 120.88 minutes."
+  },
+  {
+    "id": "study-time",
+    "topic": "One mean · t",
+    "title": "Weekly study time",
+    "prompt": "In a random sample of 16 students, mean weekly study time is 36 hours and the sample standard deviation is 8 hours. Assume weekly study time is normally distributed. Construct a 90% confidence interval for the population mean.",
+    "given": "90% confidence · t* = 1.753",
+    "why": "The sample provides the standard deviation. For a normal population, use a t interval with one fewer degree of freedom than the sample size.",
+    "formulas": [
+      [
+        "Degrees of freedom",
+        "df=n-1"
+      ],
+      [
+        "Standard error",
+        "SE=\\frac{s}{\\sqrt n}"
+      ],
+      [
+        "Margin of error",
+        "ME=t^*SE"
+      ],
+      [
+        "Interval",
+        "\\bar x\\pm ME"
+      ]
+    ],
+    "fields": [
+      [
+        "Degrees of freedom",
+        15,
+        0
+      ],
+      [
+        "Standard error",
+        2,
+        0.00501
+      ],
+      [
+        "Margin of error",
+        3.506,
+        0.00501
+      ],
+      [
+        "Lower limit",
+        32.494,
+        0.00501
+      ],
+      [
+        "Upper limit",
+        39.506,
+        0.00501
+      ]
+    ],
+    "steps": [
+      "df = 16 − 1 = 15. For a 90% interval, each tail has probability 0.05.",
+      "SE = 8 / √16 = 2 hours.",
+      "ME = 1.753 × 2 = 3.506 hours.",
+      "36 ± 3.506 gives 32.494 to 39.506 hours."
+    ],
+    "interpret": "We are 90% confident that the true mean weekly study time is between 32.49 and 39.51 hours."
+  },
+  {
+    "id": "reusable-cups",
+    "topic": "One proportion",
+    "title": "Reusable cups",
+    "prompt": "A café randomly selects 225 customers from its monthly customer list. Of these, 72 brought a reusable cup on their last visit. Construct a 99% confidence interval for the proportion of all customers on the list who brought a reusable cup on their last visit. The list contains over 10,000 customers.",
+    "given": "99% confidence · z* = 2.576",
+    "why": "Count customers who brought a cup as successes. Both the success and failure counts exceed 10.",
+    "formulas": [
+      [
+        "Sample proportion",
+        "\\hat p=\\frac{x}{n}"
+      ],
+      [
+        "Standard error",
+        "SE=\\sqrt{\\frac{\\hat p(1-\\hat p)}{n}}"
+      ],
+      [
+        "Margin of error",
+        "ME=z^*SE"
+      ],
+      [
+        "Interval",
+        "\\hat p\\pm ME"
+      ]
+    ],
+    "fields": [
+      [
+        "Sample proportion",
+        0.32,
+        0.00055,
+        true
+      ],
+      [
+        "Standard error",
+        0.03109841,
+        0.00055,
+        true
+      ],
+      [
+        "Margin of error",
+        0.0801095,
+        0.00055,
+        true
+      ],
+      [
+        "Lower limit",
+        0.2398905,
+        0.00055,
+        true
+      ],
+      [
+        "Upper limit",
+        0.4001095,
+        0.00055,
+        true
+      ]
+    ],
+    "steps": [
+      "72 / 225 = 0.32. The remaining proportion is 0.68.",
+      "SE = √(0.32 × 0.68 / 225) ≈ 0.031098.",
+      "ME = 2.576 × 0.031098 ≈ 0.08011.",
+      "0.32 ± 0.08011 gives 0.23989 to 0.40011."
+    ],
+    "interpret": "We are 99% confident that between 23.99% and 40.01% of the customers on the list brought a reusable cup on their last visit."
+  },
+  {
+    "id": "coffee-width",
+    "topic": "Interval width",
+    "title": "Coffee portions",
+    "prompt": "A random sample of 25 cups has an average fill of 135 mL and a sample standard deviation of 12 mL. Fill volumes are normally distributed. For a 95% confidence interval for the true mean, find the standard error, the margin of error and the full distance between the two limits.",
+    "given": "95% confidence · df = 24 · t* = 2.064",
+    "why": "The mean sits halfway between the limits. The margin of error measures just one half of the interval.",
+    "formulas": [
+      [
+        "Degrees of freedom",
+        "df=n-1"
+      ],
+      [
+        "Standard error",
+        "SE=\\frac{s}{\\sqrt n}"
+      ],
+      [
+        "Margin of error",
+        "ME=t^*SE"
+      ],
+      [
+        "Interval",
+        "\\bar x\\pm ME"
+      ],
+      [
+        "Full width",
+        "W=2ME"
+      ]
+    ],
+    "fields": [
+      [
+        "Standard error",
+        2.4,
+        0.00501
+      ],
+      [
+        "Margin of error",
+        4.9536,
+        0.00501
+      ],
+      [
+        "Full width",
+        9.9072,
+        0.0101
+      ]
+    ],
+    "steps": [
+      "df = 25 − 1 = 24 and SE = 12 / √25 = 2.4 mL.",
+      "ME = 2.064 × 2.4 = 4.9536 mL.",
+      "Width = 2 × 4.9536 = 9.9072 mL."
+    ],
+    "interpret": "The 95% interval extends about 4.95 mL on each side of 135 mL. Its full width is about 9.91 mL."
+  },
+  {
+    "id": "repair-variance",
+    "topic": "One variance",
+    "title": "Repair time variability",
+    "prompt": "For a random sample of 11 bicycle repairs, the sample standard deviation of repair times is 8 minutes. Assume repair times are normally distributed. Construct a 95% confidence interval for the population variance in minutes squared. Use the supplied cutoffs.",
+    "given": "95% confidence · χ² lower cutoff 3.247 · upper cutoff 20.483",
+    "why": "For a variance interval, square the sample standard deviation. The larger chi-square cutoff gives the smaller limit because the cutoff is in the denominator.",
+    "formulas": [
+      [
+        "Degrees of freedom",
+        "df=n-1"
+      ],
+      [
+        "Sample variance",
+        "s^2=s\\times s"
+      ],
+      [
+        "Lower limit",
+        "L=\\frac{(n-1)s^2}{\\chi^2_{\\rm high}}"
+      ],
+      [
+        "Upper limit",
+        "U=\\frac{(n-1)s^2}{\\chi^2_{\\rm low}}"
+      ]
+    ],
+    "fields": [
+      [
+        "Degrees of freedom",
+        10,
+        0
+      ],
+      [
+        "Sample variance",
+        64,
+        0.00501
+      ],
+      [
+        "Lower limit",
+        31.24542303,
+        0.01
+      ],
+      [
+        "Upper limit",
+        197.10502002,
+        0.01
+      ]
+    ],
+    "steps": [
+      "df = 11 − 1 = 10. The sample variance is 8² = 64 min².",
+      "The common numerator is 10 × 64 = 640.",
+      "Lower limit = 640 / 20.483 ≈ 31.25 min².",
+      "Upper limit = 640 / 3.247 ≈ 197.11 min²."
+    ],
+    "interpret": "We are 95% confident that the population variance of repair times is between 31.25 and 197.11 min²."
+  },
+  {
+    "id": "pilot-size",
+    "topic": "Sample size · proportion",
+    "title": "The pilot survey",
+    "prompt": "A pilot survey suggests 30% of commuters work from home at least once a week. Using this estimate, how many commuters should a city randomly survey to estimate the true proportion within 4 percentage points at 95% confidence? Report the calculated size before rounding and the minimum whole number.",
+    "given": "95% confidence · z* = 1.960",
+    "why": "Use the pilot estimate for planning. Convert percentage points to a decimal margin E and always round the required sample size up.",
+    "formulas": [
+      [
+        "Planning proportion",
+        "p_0=\\text{estimated fraction}"
+      ],
+      [
+        "Before rounding",
+        "n_0=p_0(1-p_0)\\left(\\frac{z^*}{E}\\right)^2"
+      ],
+      [
+        "Minimum sample",
+        "n=\\lceil n_0\\rceil"
+      ]
+    ],
+    "fields": [
+      [
+        "Planning proportion",
+        0.3,
+        0.00055,
+        true
+      ],
+      [
+        "Target margin",
+        0.04,
+        0.00055,
+        true
+      ],
+      [
+        "Before rounding",
+        504.21,
+        0.00501
+      ],
+      [
+        "Minimum sample",
+        505,
+        0
+      ]
+    ],
+    "steps": [
+      "Use p₀ = 0.30 and E = 0.04.",
+      "n₀ = 0.30 × 0.70 × (1.960 / 0.04)² = 504.21.",
+      "Round up to 505."
+    ],
+    "interpret": "Based on the pilot estimate, the city should plan for at least 505 completed responses."
+  },
+  {
+    "id": "unknown-size",
+    "topic": "Sample size · proportion",
+    "title": "A first survey",
+    "prompt": "A new service wants to estimate the proportion of residents who would subscribe. No prior estimate is available. Find the minimum random sample size for a 90% confidence interval with a margin of error at most 5 percentage points. Show the size before rounding.",
+    "given": "90% confidence · z* = 1.645",
+    "why": "Without a prior estimate, use 0.50. It maximizes the product of the two proportions, giving the most conservative sample size.",
+    "formulas": [
+      [
+        "No prior estimate",
+        "p_0=0.50"
+      ],
+      [
+        "Before rounding",
+        "n_0=p_0(1-p_0)\\left(\\frac{z^*}{E}\\right)^2"
+      ],
+      [
+        "Minimum sample",
+        "n=\\lceil n_0\\rceil"
+      ]
+    ],
+    "fields": [
+      [
+        "Planning proportion",
+        0.5,
+        0.00055,
+        true
+      ],
+      [
+        "Target margin",
+        0.05,
+        0.00055,
+        true
+      ],
+      [
+        "Before rounding",
+        270.6025,
+        0.00501
+      ],
+      [
+        "Minimum sample",
+        271,
+        0
+      ]
+    ],
+    "steps": [
+      "Set p₀ = 0.50 and E = 0.05.",
+      "n₀ = 0.50 × 0.50 × (1.645 / 0.05)² = 270.6025.",
+      "Round up to 271."
+    ],
+    "interpret": "Plan for at least 271 completed responses to meet the target precision under the normal approximation."
+  },
+  {
+    "id": "fuel-size",
+    "topic": "Sample size · mean",
+    "title": "Fuel spending",
+    "prompt": "A delivery company wants to estimate mean daily fuel spending per van to within 4 euros at 99% confidence. The population standard deviation is known to be 18 euros. For a large fleet, find the required random sample size before rounding and the minimum whole number of vans.",
+    "given": "99% confidence · z* = 2.576",
+    "why": "Here the target margin E is in euros. Solve the margin of error formula for the sample size, then round up.",
+    "formulas": [
+      [
+        "Target margin",
+        "E=z^*\\frac{\\sigma}{\\sqrt n}"
+      ],
+      [
+        "Before rounding",
+        "n_0=\\left(\\frac{z^*\\sigma}{E}\\right)^2"
+      ],
+      [
+        "Minimum sample",
+        "n=\\lceil n_0\\rceil"
+      ]
+    ],
+    "fields": [
+      [
+        "Target margin",
+        4,
+        0.00501
+      ],
+      [
+        "Before rounding",
+        134.374464,
+        0.00501
+      ],
+      [
+        "Minimum sample",
+        135,
+        0
+      ]
+    ],
+    "steps": [
+      "Use σ = 18 euros and E = 4 euros.",
+      "n₀ = (2.576 × 18 / 4)² = 134.374464.",
+      "Round up to 135."
+    ],
+    "interpret": "The company should randomly sample at least 135 vans to meet its 4 euro margin of error."
+  }
+]

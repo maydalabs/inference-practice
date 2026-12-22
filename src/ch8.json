@@ -1,0 +1,458 @@
+[
+  {
+    "id": "paired-1",
+    "topic": "Paired means",
+    "title": "A new packing station",
+    "prompt": "Five randomly selected workers packed a box before and after a redesign. Before times in seconds were 34, 42, 38, 47, 45. After times in the same order were 30, 40, 32, 45, 39. Assume independent, normally distributed changes. Find and interpret the 95% confidence interval for the mean change, after minus before.",
+    "given": "95% · df = 4 · t* = 2.776",
+    "why": "Each worker appears twice. Make one change per worker and use the sample standard deviation of those changes.",
+    "formulas": [
+      [
+        "Paired change",
+        "d_i=\\mathrm{after}_i-\\mathrm{before}_i"
+      ],
+      [
+        "Mean change",
+        "\\bar d=\\frac{\\sum d_i}{n}"
+      ],
+      [
+        "Spread of changes",
+        "s_d=\\sqrt{\\frac{\\sum(d_i-\\bar d)^2}{n-1}}"
+      ],
+      [
+        "Standard error",
+        "SE=\\frac{s_d}{\\sqrt{n}},\\quad df=n-1"
+      ],
+      [
+        "Interval",
+        "\\bar d\\pm t^*\\cdot SE"
+      ]
+    ],
+    "fields": [
+      [
+        "Mean difference",
+        -4,
+        0.0051
+      ],
+      [
+        "Standard error",
+        0.894427,
+        0.0051
+      ],
+      [
+        "Lower limit",
+        -6.48293,
+        0.011
+      ],
+      [
+        "Upper limit",
+        -1.51707,
+        0.011
+      ]
+    ],
+    "steps": [
+      "Subtract before from after for each worker. The changes are −4, −2, −6, −2 and −6 seconds.",
+      "The mean change is −20 / 5 = −4. The squared deviations sum to 16, so the sample standard deviation is √(16 / 4) = 2.",
+      "SE = 2 / √5 ≈ 0.89443. The margin is 2.776 × 0.89443 ≈ 2.48293.",
+      "The interval is −4 ± 2.48293, or (−6.48, −1.52) seconds."
+    ],
+    "interpret": "We are 95% confident that mean packing time after the redesign is 1.52 to 6.48 seconds shorter than before."
+  },
+  {
+    "id": "paired-2",
+    "topic": "Paired means",
+    "title": "A second typing test",
+    "prompt": "The same 16 randomly selected students took a typing test before and after a workshop. Their changes, after minus before, averaged 1.5 words per minute with a sample standard deviation of 6. Assume independent, normally distributed changes. Estimate the mean change with a 90% confidence interval. Does it rule out zero?",
+    "given": "90% · df = 15 · t* = 1.753",
+    "why": "The reported standard deviation already describes the within-student changes. Count 16 pairs.",
+    "formulas": [
+      [
+        "Paired change",
+        "d_i=\\mathrm{after}_i-\\mathrm{before}_i"
+      ],
+      [
+        "Standard error",
+        "SE=\\frac{s_d}{\\sqrt{n}},\\quad df=n-1"
+      ],
+      [
+        "Interval",
+        "\\bar d\\pm t^*\\cdot SE"
+      ]
+    ],
+    "fields": [
+      [
+        "Mean difference",
+        1.5,
+        0.0051
+      ],
+      [
+        "Standard error",
+        1.5,
+        0.0051
+      ],
+      [
+        "Lower limit",
+        -1.1295,
+        0.011
+      ],
+      [
+        "Upper limit",
+        4.1295,
+        0.011
+      ]
+    ],
+    "steps": [
+      "The mean paired change is 1.5 words per minute.",
+      "SE = 6 / √16 = 1.5. The margin is 1.753 × 1.5 = 2.6295.",
+      "The interval is 1.5 ± 2.6295, or (−1.13, 4.13) words per minute."
+    ],
+    "interpret": "We are 90% confident the mean change is between −1.13 and 4.13 words per minute. Zero is inside, so the data do not establish an improvement."
+  },
+  {
+    "id": "independent-z-1",
+    "topic": "Independent means · z",
+    "title": "Two delivery routes",
+    "prompt": "Independent random samples of 64 eastbound and 36 westbound deliveries have mean times of 31 and 35 minutes. The known population standard deviations are 8 and 6 minutes respectively. Assume normal travel times. Construct and interpret a 95% confidence interval for the difference in mean times, east minus west.",
+    "given": "95% · z* = 1.960",
+    "why": "The samples are independent and both population standard deviations are known. Add the two variance terms even though the means are subtracted.",
+    "formulas": [
+      [
+        "Difference",
+        "D=\\bar x_1-\\bar x_2"
+      ],
+      [
+        "Standard error",
+        "SE=\\sqrt{\\frac{\\sigma_1^2}{n_1}+\\frac{\\sigma_2^2}{n_2}}"
+      ],
+      [
+        "Interval",
+        "D\\pm z^*\\cdot SE"
+      ]
+    ],
+    "fields": [
+      [
+        "Mean difference",
+        -4,
+        0.0051
+      ],
+      [
+        "Standard error",
+        1.414214,
+        0.0051
+      ],
+      [
+        "Lower limit",
+        -6.771859,
+        0.011
+      ],
+      [
+        "Upper limit",
+        -1.228141,
+        0.011
+      ]
+    ],
+    "steps": [
+      "The estimated difference is 31 − 35 = −4 minutes.",
+      "SE = √(8²/64 + 6²/36) = √2 ≈ 1.41421.",
+      "The margin is 1.960 × √2 ≈ 2.77186. The interval is −4 ± 2.77186, or (−6.77, −1.23) minutes."
+    ],
+    "interpret": "We are 95% confident that eastbound deliveries take 1.23 to 6.77 fewer minutes on average than westbound deliveries."
+  },
+  {
+    "id": "independent-z-2",
+    "topic": "Independent means · z",
+    "title": "Café receipts",
+    "prompt": "Independent random samples of 64 receipts from Café A and 81 from Café B average $14.80 and $13.70 respectively. The population standard deviations are known to be $3.20 and $4.50. Use the large-sample normal approximation to find a 99% confidence interval for the difference in mean spending, A minus B. Is the direction clear?",
+    "given": "99% · z* = 2.576",
+    "why": "Each café has its own known population spread. Divide each squared spread by the corresponding sample size.",
+    "formulas": [
+      [
+        "Difference",
+        "D=\\bar x_1-\\bar x_2"
+      ],
+      [
+        "Standard error",
+        "SE=\\sqrt{\\frac{\\sigma_1^2}{n_1}+\\frac{\\sigma_2^2}{n_2}}"
+      ],
+      [
+        "Interval",
+        "D\\pm z^*\\cdot SE"
+      ]
+    ],
+    "fields": [
+      [
+        "Mean difference",
+        1.1,
+        0.0051
+      ],
+      [
+        "Standard error",
+        0.640312,
+        0.0051
+      ],
+      [
+        "Lower limit",
+        -0.549445,
+        0.011
+      ],
+      [
+        "Upper limit",
+        2.749445,
+        0.011
+      ]
+    ],
+    "steps": [
+      "The estimated difference is 14.80 − 13.70 = 1.10 dollars.",
+      "SE = √(3.20²/64 + 4.50²/81) = √0.41 ≈ 0.64031.",
+      "The margin is 2.576 × √0.41 ≈ 1.64944. The interval is 1.10 ± 1.64944, or (−0.55, 2.75) dollars."
+    ],
+    "interpret": "We are 99% confident the mean at Café A is between $0.55 lower and $2.75 higher than at Café B. The interval includes zero, so either direction is plausible."
+  },
+  {
+    "id": "pooled-1",
+    "topic": "Pooled t",
+    "title": "Two assembly teams",
+    "prompt": "Independent random samples of 11 workers from Team A and 9 from Team B produced averages of 52 and 46 units per hour. The sample standard deviations were 4 and 5 respectively. Assume normal populations with equal unknown variances. Find the pooled variance and a 90% confidence interval for the difference in mean output, A minus B.",
+    "given": "90% · df = 18 · t* = 1.734",
+    "why": "Equal unknown population variances let us combine the two sample variances, weighting each by its degrees of freedom.",
+    "formulas": [
+      [
+        "Difference",
+        "D=\\bar x_1-\\bar x_2"
+      ],
+      [
+        "Degrees of freedom",
+        "df=n_1+n_2-2"
+      ],
+      [
+        "Pooled variance",
+        "s_p^2=\\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{df}"
+      ],
+      [
+        "Standard error",
+        "SE=\\sqrt{s_p^2\\left(\\frac{1}{n_1}+\\frac{1}{n_2}\\right)}"
+      ],
+      [
+        "Interval",
+        "D\\pm t^*\\cdot SE"
+      ]
+    ],
+    "fields": [
+      [
+        "Pooled variance",
+        20.0,
+        0.0051
+      ],
+      [
+        "Mean difference",
+        6,
+        0.0051
+      ],
+      [
+        "Standard error",
+        2.010076,
+        0.0051
+      ],
+      [
+        "Lower limit",
+        2.514529,
+        0.011
+      ],
+      [
+        "Upper limit",
+        9.485471,
+        0.011
+      ]
+    ],
+    "steps": [
+      "The mean difference is 52 − 46 = 6. The degrees of freedom are 11 + 9 − 2 = 18.",
+      "The pooled variance is (10 × 4² + 8 × 5²) / 18 = 20.",
+      "SE = √[20 × (1/11 + 1/9)] ≈ 2.01008. The margin is 1.734 × 2.01008 ≈ 3.48547.",
+      "The interval is 6 ± 3.48547, or (2.51, 9.49) units per hour."
+    ],
+    "interpret": "We are 90% confident Team A produces 2.51 to 9.49 more units per hour on average than Team B."
+  },
+  {
+    "id": "welch-1",
+    "topic": "Welch t",
+    "title": "Call center queues",
+    "prompt": "A random sample of 10 calls at center A yielded a mean wait of 16.5 minutes and a sample variance of 30 minutes squared. An independent random sample of 8 calls at center B gave a mean of 10 minutes and a sample variance of 8 minutes squared. Assume normal populations with unequal variances. Construct and interpret a 95% confidence interval for the mean difference, A minus B.",
+    "given": "95% · Welch df = 14 · t* = 2.145",
+    "why": "Keep the variance estimates separate. The question gives variances, so use 30 and 8 directly without squaring them again.",
+    "formulas": [
+      [
+        "Difference",
+        "D=\\bar x_1-\\bar x_2"
+      ],
+      [
+        "Variance contributions",
+        "a=\\frac{s_1^2}{n_1},\\quad b=\\frac{s_2^2}{n_2}"
+      ],
+      [
+        "Standard error",
+        "SE=\\sqrt{a+b}"
+      ],
+      [
+        "Degrees of freedom",
+        "df=\\frac{(a+b)^2}{a^2/(n_1-1)+b^2/(n_2-1)}"
+      ],
+      [
+        "Interval",
+        "D\\pm t^*\\cdot SE"
+      ]
+    ],
+    "fields": [
+      [
+        "Mean difference",
+        6.5,
+        0.0051
+      ],
+      [
+        "Standard error",
+        2.0,
+        0.0051
+      ],
+      [
+        "Lower limit",
+        2.21,
+        0.011
+      ],
+      [
+        "Upper limit",
+        10.79,
+        0.011
+      ]
+    ],
+    "steps": [
+      "The difference is 16.5 − 10 = 6.5 minutes.",
+      "The variance terms are 30/10 = 3 and 8/8 = 1. SE = √(3 + 1) = 2.",
+      "Welch df = 4² / (3²/9 + 1²/7) = 14. The margin is 2.145 × 2 = 4.29.",
+      "The interval is 6.5 ± 4.29, or (2.21, 10.79) minutes."
+    ],
+    "interpret": "We are 95% confident the mean wait at center A exceeds the mean wait at center B by 2.21 to 10.79 minutes."
+  },
+  {
+    "id": "two-prop-1",
+    "topic": "Two proportions",
+    "title": "Weekend trains",
+    "prompt": "In independent random samples, 180 of 240 downtown residents and 120 of 200 suburban residents support weekend trains. Find a 95% confidence interval for the difference in support rates, downtown minus suburban. Interpret the difference in percentage points.",
+    "given": "95% · z* = 1.960",
+    "why": "For an interval, use each group’s own proportion in its variance term. All four success and failure counts exceed 10.",
+    "formulas": [
+      [
+        "Sample proportions",
+        "\\hat p_1=\\frac{x_1}{n_1},\\quad \\hat p_2=\\frac{x_2}{n_2}"
+      ],
+      [
+        "Difference",
+        "D=\\hat p_1-\\hat p_2"
+      ],
+      [
+        "Each variance term",
+        "v_i=\\frac{\\hat p_i(1-\\hat p_i)}{n_i}"
+      ],
+      [
+        "Standard error",
+        "SE=\\sqrt{v_1+v_2}"
+      ],
+      [
+        "Interval",
+        "D\\pm z^*\\cdot SE"
+      ]
+    ],
+    "fields": [
+      [
+        "Proportion difference",
+        0.15,
+        0.00051,
+        true
+      ],
+      [
+        "Standard error",
+        0.044511,
+        0.00051,
+        true
+      ],
+      [
+        "Lower limit",
+        0.062758,
+        0.00051,
+        true
+      ],
+      [
+        "Upper limit",
+        0.237242,
+        0.00051,
+        true
+      ]
+    ],
+    "steps": [
+      "The sample proportions are 180/240 = 0.75 and 120/200 = 0.60. The difference is 0.15.",
+      "SE = √(0.75 × 0.25/240 + 0.60 × 0.40/200) ≈ 0.04451.",
+      "The margin is 1.960 × 0.04451 ≈ 0.08724. The interval is 0.15 ± 0.08724, or (0.06276, 0.23724)."
+    ],
+    "interpret": "We are 95% confident that downtown support exceeds suburban support by 6.28 to 23.72 percentage points."
+  },
+  {
+    "id": "two-prop-2",
+    "topic": "Two proportions",
+    "title": "Same-day shipping",
+    "prompt": "Independent random samples show that 56 of 160 shoppers at store A and 63 of 150 shoppers at store B chose same-day shipping. Compute a 90% confidence interval for the difference in population proportions, A minus B. Does the interval establish that store A has a lower rate?",
+    "given": "90% · z* = 1.645",
+    "why": "Keep the order A minus B when computing the difference. Each group has at least 10 shoppers who chose same-day shipping and 10 who did not.",
+    "formulas": [
+      [
+        "Sample proportions",
+        "\\hat p_1=\\frac{x_1}{n_1},\\quad \\hat p_2=\\frac{x_2}{n_2}"
+      ],
+      [
+        "Difference",
+        "D=\\hat p_1-\\hat p_2"
+      ],
+      [
+        "Each variance term",
+        "v_i=\\frac{\\hat p_i(1-\\hat p_i)}{n_i}"
+      ],
+      [
+        "Standard error",
+        "SE=\\sqrt{v_1+v_2}"
+      ],
+      [
+        "Interval",
+        "D\\pm z^*\\cdot SE"
+      ]
+    ],
+    "fields": [
+      [
+        "Proportion difference",
+        -0.07,
+        0.00051,
+        true
+      ],
+      [
+        "Standard error",
+        0.055189,
+        0.00051,
+        true
+      ],
+      [
+        "Lower limit",
+        -0.160787,
+        0.00051,
+        true
+      ],
+      [
+        "Upper limit",
+        0.020787,
+        0.00051,
+        true
+      ]
+    ],
+    "steps": [
+      "The sample proportions are 56/160 = 0.35 and 63/150 = 0.42. The difference is −0.07.",
+      "SE = √(0.35 × 0.65/160 + 0.42 × 0.58/150) ≈ 0.05519.",
+      "The margin is 1.645 × 0.05519 ≈ 0.09079. The interval is −0.07 ± 0.09079, or (−0.16079, 0.02079)."
+    ],
+    "interpret": "We are 90% confident that the rate at A is between 16.08 percentage points lower and 2.08 points higher than at B. The interval includes zero, so a lower rate is not established."
+  }
+]
