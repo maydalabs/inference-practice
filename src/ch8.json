@@ -51,10 +51,79 @@
       ]
     ],
     "steps": [
-      "Subtract before from after for each worker. The changes are −4, −2, −6, −2 and −6 seconds.",
-      "The mean change is −20 / 5 = −4. The squared deviations sum to 16, so the sample standard deviation is √(16 / 4) = 2.",
-      "SE = 2 / √5 ≈ 0.89443. The margin is 2.776 × 0.89443 ≈ 2.48293.",
-      "The interval is −4 ± 2.48293, or (−6.48, −1.52) seconds."
+      {
+        "title": "Match each worker’s two times",
+        "formula": "d_i=\\mathrm{after}_i-\\mathrm{before}_i",
+        "work": [
+          "d_1=30-34=-4",
+          "d_2=40-42=-2",
+          "d_3=32-38=-6",
+          "d_4=45-47=-2",
+          "d_5=39-45=-6"
+        ],
+        "why": "Each person is their own comparison, so five workers give us five changes. In this order, a negative change means a worker packed faster."
+      },
+      {
+        "title": "Average the changes",
+        "formula": "\\bar d=\\frac{\\sum d_i}{n}",
+        "work": [
+          "-4-2-6-2-6=-20",
+          "\\bar d=\\frac{-20}{5}=-4"
+        ],
+        "why": "Divide the total change by the number of pairs. Our estimate is 4 seconds less per box."
+      },
+      {
+        "title": "Measure the spread of the changes",
+        "formula": "s_d=\\sqrt{\\frac{\\sum(d_i-\\bar d)^2}{n-1}}",
+        "work": [
+          "d_i-\\bar d\\colon 0,2,-2,2,-2",
+          "0^2+2^2+(-2)^2+2^2+(-2)^2",
+          "=0+4+4+4+4=16",
+          "s_d=\\sqrt{\\frac{16}{5-1}}=2"
+        ],
+        "why": "Subtract −4 from each change, then square each gap so opposite signs cannot cancel. Estimating the mean from the same five changes leaves four degrees of freedom."
+      },
+      {
+        "title": "Find the standard error",
+        "formula": "SE=\\frac{s_d}{\\sqrt{n}}",
+        "work": [
+          "SE=\\frac{2}{\\sqrt 5}\\approx0.89443",
+          "df=n-1=5-1=4"
+        ],
+        "why": "The sample standard deviation describes individual changes. Dividing by the square root of five tells us how much their average would vary across samples."
+      },
+      {
+        "title": "Find the critical t value",
+        "formula": "\\frac{\\alpha}{2}=\\frac{1-C}{2}",
+        "work": [
+          "\\frac{1-0.95}{2}=0.025",
+          "df=4",
+          "t^*=2.776"
+        ],
+        "why": "C is the confidence level, so split the remaining area equally between the tails. Use row 4 in the t table and the one-tail column 0.025.",
+        "lookup": {
+          "row": "t4",
+          "tail": 0.025
+        }
+      },
+      {
+        "title": "Find the margin of error",
+        "formula": "ME=t^*\\times SE",
+        "work": [
+          "ME=2.776\\times \\frac{2}{\\sqrt 5}",
+          "ME\\approx 2.48293"
+        ],
+        "why": "We estimated the spread from five paired changes, so use t. This gives the distance in seconds from −4 to either end of the interval."
+      },
+      {
+        "title": "Find both limits",
+        "formula": "\\bar d\\pm ME",
+        "work": [
+          "L=-4-2.48293\\approx -6.48",
+          "U=-4+2.48293\\approx -1.52"
+        ],
+        "why": "Subtract the margin for the lower limit and add it for the upper limit. Both limits are negative, so the mean time appears shorter after the redesign."
+      }
     ],
     "interpret": "We are 95% confident that mean packing time after the redesign is 1.52 to 6.48 seconds shorter than before."
   },
@@ -102,9 +171,55 @@
       ]
     ],
     "steps": [
-      "The mean paired change is 1.5 words per minute.",
-      "SE = 6 / √16 = 1.5. The margin is 1.753 × 1.5 = 2.6295.",
-      "The interval is 1.5 ± 2.6295, or (−1.13, 4.13) words per minute."
+      {
+        "title": "Read the paired changes",
+        "formula": "d_i=\\mathrm{after}_i-\\mathrm{before}_i",
+        "work": [
+          "n=16,\\quad \\bar d=1.5,\\quad s_d=6"
+        ],
+        "why": "Each student contributes one change in words per minute. The question has already averaged those changes and gives their sample standard deviation."
+      },
+      {
+        "title": "Find the standard error",
+        "formula": "SE=\\frac{s_d}{\\sqrt n}",
+        "work": [
+          "SE=\\frac{6}{\\sqrt{16}}=\\frac{6}{4}=1.5",
+          "df=n-1=16-1=15"
+        ],
+        "why": "Use the 16 pairs to estimate how much the mean change would vary across samples. The standard error happens to equal the sample mean change here."
+      },
+      {
+        "title": "Find the critical t value",
+        "formula": "\\frac{\\alpha}{2}=\\frac{1-C}{2}",
+        "work": [
+          "\\frac{1-0.90}{2}=0.05",
+          "df=15",
+          "t^*=1.753"
+        ],
+        "why": "C is the confidence level, so split the remaining area equally between the tails. Use row 15 in the t table and the one-tail column 0.05.",
+        "lookup": {
+          "row": "t15",
+          "tail": 0.05
+        }
+      },
+      {
+        "title": "Find the margin of error",
+        "formula": "ME=t^*\\times SE",
+        "work": [
+          "ME=1.753\\times 1.5",
+          "ME=2.6295"
+        ],
+        "why": "The spread of paired changes comes from the sample, so use t. This gives a margin of about 2.63 words per minute on each side of the mean change."
+      },
+      {
+        "title": "Find both limits",
+        "formula": "\\bar d\\pm ME",
+        "work": [
+          "L=1.5-2.6295\\approx -1.13",
+          "U=1.5+2.6295\\approx 4.13"
+        ],
+        "why": "Zero means no change in typing speed. The interval crosses zero, so it allows both a small decline and an improvement."
+      }
     ],
     "interpret": "We are 90% confident the mean change is between −1.13 and 4.13 words per minute. Zero is inside, so the data do not establish an improvement."
   },
@@ -152,9 +267,55 @@
       ]
     ],
     "steps": [
-      "The estimated difference is 31 − 35 = −4 minutes.",
-      "SE = √(8²/64 + 6²/36) = √2 ≈ 1.41421.",
-      "The margin is 1.960 × √2 ≈ 2.77186. The interval is −4 ± 2.77186, or (−6.77, −1.23) minutes."
+      {
+        "title": "Subtract west from east",
+        "formula": "D=\\bar x_1-\\bar x_2",
+        "work": [
+          "D=31-35=-4"
+        ],
+        "why": "The question puts east first. Our sample estimate is 4 minutes quicker eastbound, so its sign is negative."
+      },
+      {
+        "title": "Find the standard error",
+        "formula": "SE=\\sqrt{\\frac{\\sigma_1^2}{n_1}+\\frac{\\sigma_2^2}{n_2}}",
+        "work": [
+          "SE=\\sqrt{\\frac{8^2}{64}+\\frac{6^2}{36}}",
+          "SE=\\sqrt{1+1}=\\sqrt 2\\approx1.41421"
+        ],
+        "why": "Square each population standard deviation and divide by its own sample size. Both independent means contribute uncertainty, so we add their variance terms even though we subtracted the means."
+      },
+      {
+        "title": "Find the critical z value",
+        "formula": "\\frac{\\alpha}{2}=\\frac{1-C}{2}",
+        "work": [
+          "\\frac{1-0.95}{2}=0.025",
+          "1-0.025=0.975",
+          "z^*=1.960"
+        ],
+        "why": "C is the confidence level, so split the remaining area equally between the tails. In a left-area z table, look up one minus the right tail.",
+        "lookup": {
+          "row": "z",
+          "tail": 0.025
+        }
+      },
+      {
+        "title": "Find the margin of error",
+        "formula": "ME=z^*\\times SE",
+        "work": [
+          "ME=1.960\\times \\sqrt 2",
+          "ME\\approx 2.77186"
+        ],
+        "why": "Both population standard deviations are known, so use z. The margin tells us how far to go on either side of −4 minutes."
+      },
+      {
+        "title": "Find both limits",
+        "formula": "D\\pm ME",
+        "work": [
+          "L=-4-2.77186\\approx -6.77",
+          "U=-4+2.77186\\approx -1.23"
+        ],
+        "why": "Move down and up from −4 by the same margin. Even the upper limit is below zero, which supports a shorter mean time eastbound."
+      }
     ],
     "interpret": "We are 95% confident that eastbound deliveries take 1.23 to 6.77 fewer minutes on average than westbound deliveries."
   },
@@ -202,9 +363,56 @@
       ]
     ],
     "steps": [
-      "The estimated difference is 14.80 − 13.70 = 1.10 dollars.",
-      "SE = √(3.20²/64 + 4.50²/81) = √0.41 ≈ 0.64031.",
-      "The margin is 2.576 × √0.41 ≈ 1.64944. The interval is 1.10 ± 1.64944, or (−0.55, 2.75) dollars."
+      {
+        "title": "Subtract Café B from Café A",
+        "formula": "D=\\bar x_A-\\bar x_B",
+        "work": [
+          "D=14.80-13.70=1.10"
+        ],
+        "why": "A positive difference means customers in the sample spent more at Café A on average. We still need an interval to judge whether this holds beyond the sample."
+      },
+      {
+        "title": "Find the standard error",
+        "formula": "SE=\\sqrt{\\frac{\\sigma_A^2}{n_A}+\\frac{\\sigma_B^2}{n_B}}",
+        "work": [
+          "SE=\\sqrt{\\frac{3.20^2}{64}+\\frac{4.50^2}{81}}",
+          "SE=\\sqrt{0.16+0.25}",
+          "SE=\\sqrt{0.41}\\approx0.64031"
+        ],
+        "why": "The receipts come from independent samples, so the two variance terms add. Taking the square root puts the standard error back in dollars."
+      },
+      {
+        "title": "Find the critical z value",
+        "formula": "\\frac{\\alpha}{2}=\\frac{1-C}{2}",
+        "work": [
+          "\\frac{1-0.99}{2}=0.005",
+          "1-0.005=0.995",
+          "z^*=2.576"
+        ],
+        "why": "C is the confidence level, so split the remaining area equally between the tails. In a left-area z table, look up one minus the right tail.",
+        "lookup": {
+          "row": "z",
+          "tail": 0.005
+        }
+      },
+      {
+        "title": "Find the margin of error",
+        "formula": "ME=z^*\\times SE",
+        "work": [
+          "ME=2.576\\times \\sqrt{0.41}",
+          "ME\\approx 1.64944"
+        ],
+        "why": "The population standard deviations are known, so use z. The 99% margin is larger than the observed $1.10 difference."
+      },
+      {
+        "title": "Find both limits",
+        "formula": "D\\pm ME",
+        "work": [
+          "L=1.10-1.64944\\approx -0.55",
+          "U=1.10+1.64944\\approx 2.75"
+        ],
+        "why": "The lower end favors Café B and the upper end favors Café A. Equal mean spending is also plausible because the interval contains zero."
+      }
     ],
     "interpret": "We are 99% confident the mean at Café A is between $0.55 lower and $2.75 higher than at Café B. The interval includes zero, so either direction is plausible."
   },
@@ -265,10 +473,73 @@
       ]
     ],
     "steps": [
-      "The mean difference is 52 − 46 = 6. The degrees of freedom are 11 + 9 − 2 = 18.",
-      "The pooled variance is (10 × 4² + 8 × 5²) / 18 = 20.",
-      "SE = √[20 × (1/11 + 1/9)] ≈ 2.01008. The margin is 1.734 × 2.01008 ≈ 3.48547.",
-      "The interval is 6 ± 3.48547, or (2.51, 9.49) units per hour."
+      {
+        "title": "Subtract Team B from Team A",
+        "formula": "D=\\bar x_A-\\bar x_B",
+        "work": [
+          "D=52-46=6"
+        ],
+        "why": "Team A averaged 6 more units per hour in these samples. This difference will sit at the center of the interval."
+      },
+      {
+        "title": "Combine the degrees of freedom",
+        "formula": "df=(n_A-1)+(n_B-1)",
+        "work": [
+          "df=(11-1)+(9-1)",
+          "df=10+8=18"
+        ],
+        "why": "We estimated one mean for each team. That leaves ten degrees of freedom from A and eight from B."
+      },
+      {
+        "title": "Pool the sample variances",
+        "formula": "s_p^2=\\frac{(n_A-1)s_A^2+(n_B-1)s_B^2}{df}",
+        "work": [
+          "s_p^2=\\frac{10(4^2)+8(5^2)}{18}",
+          "s_p^2=\\frac{160+200}{18}=20"
+        ],
+        "why": "The problem assumes equal population variances, so we estimate one shared variance. Square each sample standard deviation and weight each variance by its degrees of freedom."
+      },
+      {
+        "title": "Find the standard error",
+        "formula": "SE=\\sqrt{s_p^2\\left(\\frac{1}{n_A}+\\frac{1}{n_B}\\right)}",
+        "work": [
+          "SE=\\sqrt{20\\left(\\frac{1}{11}+\\frac{1}{9}\\right)}",
+          "SE=\\sqrt{\\frac{400}{99}}\\approx2.01008"
+        ],
+        "why": "Each independent team mean contributes a share of the uncertainty. We use 20 directly because it is already a variance."
+      },
+      {
+        "title": "Find the critical t value",
+        "formula": "\\frac{\\alpha}{2}=\\frac{1-C}{2}",
+        "work": [
+          "\\frac{1-0.90}{2}=0.05",
+          "df=18",
+          "t^*=1.734"
+        ],
+        "why": "C is the confidence level, so split the remaining area equally between the tails. Use row 18 in the t table and the one-tail column 0.05.",
+        "lookup": {
+          "row": "t18",
+          "tail": 0.05
+        }
+      },
+      {
+        "title": "Find the margin of error",
+        "formula": "ME=t^*\\times SE",
+        "work": [
+          "ME=1.734\\times \\sqrt{400/99}",
+          "ME\\approx 3.48547"
+        ],
+        "why": "The shared variance came from the samples, so we use the pooled t value. This gives the margin in units per hour."
+      },
+      {
+        "title": "Find both limits",
+        "formula": "D\\pm ME",
+        "work": [
+          "L=6-3.48547\\approx 2.51",
+          "U=6+3.48547\\approx 9.49"
+        ],
+        "why": "Subtract and add the margin to the estimated difference of 6. Both limits are above zero, so the comparison favors Team A."
+      }
     ],
     "interpret": "We are 90% confident Team A produces 2.51 to 9.49 more units per hour on average than Team B."
   },
@@ -324,10 +595,72 @@
       ]
     ],
     "steps": [
-      "The difference is 16.5 − 10 = 6.5 minutes.",
-      "The variance terms are 30/10 = 3 and 8/8 = 1. SE = √(3 + 1) = 2.",
-      "Welch df = 4² / (3²/9 + 1²/7) = 14. The margin is 2.145 × 2 = 4.29.",
-      "The interval is 6.5 ± 4.29, or (2.21, 10.79) minutes."
+      {
+        "title": "Subtract the wait at B from A",
+        "formula": "D=\\bar x_A-\\bar x_B",
+        "work": [
+          "D=16.5-10=6.5"
+        ],
+        "why": "We want A minus B, so the positive estimate means a longer wait at A."
+      },
+      {
+        "title": "Find each mean’s variance term",
+        "formula": "a=\\frac{s_A^2}{n_A},\\quad b=\\frac{s_B^2}{n_B}",
+        "work": [
+          "a=\\frac{30}{10}=3",
+          "b=\\frac{8}{8}=1"
+        ],
+        "why": "The populations have unequal variances, so keep the estimates separate. The numbers 30 and 8 are already variances, which saves us a squaring step."
+      },
+      {
+        "title": "Find the standard error",
+        "formula": "SE=\\sqrt{a+b}",
+        "work": [
+          "SE=\\sqrt{3+1}=\\sqrt4=2"
+        ],
+        "why": "Because the two samples are independent, their variance terms add. The square root converts minutes squared back to minutes."
+      },
+      {
+        "title": "Find Welch’s degrees of freedom",
+        "formula": "df=\\frac{(a+b)^2}{a^2/(n_A-1)+b^2/(n_B-1)}",
+        "work": [
+          "df=\\frac{(3+1)^2}{3^2/9+1^2/7}",
+          "df=\\frac{16}{1+1/7}=14"
+        ],
+        "why": "Welch’s method accounts for how much uncertainty each sample contributes. The result tells us which row of the t table to use."
+      },
+      {
+        "title": "Find the critical t value",
+        "formula": "\\frac{\\alpha}{2}=\\frac{1-C}{2}",
+        "work": [
+          "\\frac{1-0.95}{2}=0.025",
+          "df=14",
+          "t^*=2.145"
+        ],
+        "why": "C is the confidence level, so split the remaining area equally between the tails. Use row 14 in the t table and the one-tail column 0.025.",
+        "lookup": {
+          "row": "t14",
+          "tail": 0.025
+        }
+      },
+      {
+        "title": "Find the margin of error",
+        "formula": "ME=t^*\\times SE",
+        "work": [
+          "ME=2.145\\times 2",
+          "ME=4.29"
+        ],
+        "why": "The two sample variances give us a Welch t interval. Its margin is 4.29 minutes on either side of 6.5."
+      },
+      {
+        "title": "Find both limits",
+        "formula": "D\\pm ME",
+        "work": [
+          "L=6.5-4.29=2.21",
+          "U=6.5+4.29=10.79"
+        ],
+        "why": "Both limits are positive. Since A comes first, this supports a longer mean wait at A."
+      }
     ],
     "interpret": "We are 95% confident the mean wait at center A exceeds the mean wait at center B by 2.21 to 10.79 minutes."
   },
@@ -387,9 +720,73 @@
       ]
     ],
     "steps": [
-      "The sample proportions are 180/240 = 0.75 and 120/200 = 0.60. The difference is 0.15.",
-      "SE = √(0.75 × 0.25/240 + 0.60 × 0.40/200) ≈ 0.04451.",
-      "The margin is 1.960 × 0.04451 ≈ 0.08724. The interval is 0.15 ± 0.08724, or (0.06276, 0.23724)."
+      {
+        "title": "Find each group’s support rate",
+        "formula": "\\hat p_i=\\frac{x_i}{n_i}",
+        "work": [
+          "\\hat p_1=\\frac{180}{240}=0.75",
+          "\\hat p_2=\\frac{120}{200}=0.60"
+        ],
+        "why": "Count supporters in each group and divide by everyone surveyed in that same group. Group 1 is downtown and group 2 is suburban."
+      },
+      {
+        "title": "Subtract the suburban rate",
+        "formula": "D=\\hat p_1-\\hat p_2",
+        "work": [
+          "D=0.75-0.60=0.15"
+        ],
+        "why": "Downtown support is 15 percentage points higher in these samples. Keep 0.15 as a decimal while calculating the interval."
+      },
+      {
+        "title": "Find both variance terms",
+        "formula": "v_i=\\frac{\\hat p_i(1-\\hat p_i)}{n_i}",
+        "work": [
+          "v_1=\\frac{0.75(0.25)}{240}=0.00078125",
+          "v_2=\\frac{0.60(0.40)}{200}=0.0012"
+        ],
+        "why": "The factors 0.25 and 0.40 are the shares who did not support the trains. Each sample has its own support rate and size, so we calculate the two terms separately."
+      },
+      {
+        "title": "Find the standard error",
+        "formula": "SE=\\sqrt{v_1+v_2}",
+        "work": [
+          "SE=\\sqrt{0.00078125+0.0012}",
+          "SE\\approx0.044511"
+        ],
+        "why": "The surveys are independent, so we add their variance terms. The square root gives the typical sampling variation in the difference."
+      },
+      {
+        "title": "Find the critical z value",
+        "formula": "\\frac{\\alpha}{2}=\\frac{1-C}{2}",
+        "work": [
+          "\\frac{1-0.95}{2}=0.025",
+          "1-0.025=0.975",
+          "z^*=1.960"
+        ],
+        "why": "C is the confidence level, so split the remaining area equally between the tails. In a left-area z table, look up one minus the right tail.",
+        "lookup": {
+          "row": "z",
+          "tail": 0.025
+        }
+      },
+      {
+        "title": "Find the margin of error",
+        "formula": "ME=z^*\\times SE",
+        "work": [
+          "ME\\approx 1.960\\times 0.044511",
+          "ME\\approx 0.08724"
+        ],
+        "why": "Each group has at least ten supporters and ten others, so the normal approximation is reasonable. The margin is about 8.72 percentage points."
+      },
+      {
+        "title": "Find both limits",
+        "formula": "D\\pm ME",
+        "work": [
+          "L=0.15-0.08724\\approx 0.06276",
+          "U=0.15+0.08724\\approx 0.23724"
+        ],
+        "why": "Multiply both limits by 100 to get percentage points. The whole interval is positive, so the comparison favors downtown."
+      }
     ],
     "interpret": "We are 95% confident that downtown support exceeds suburban support by 6.28 to 23.72 percentage points."
   },
@@ -449,9 +846,73 @@
       ]
     ],
     "steps": [
-      "The sample proportions are 56/160 = 0.35 and 63/150 = 0.42. The difference is −0.07.",
-      "SE = √(0.35 × 0.65/160 + 0.42 × 0.58/150) ≈ 0.05519.",
-      "The margin is 1.645 × 0.05519 ≈ 0.09079. The interval is −0.07 ± 0.09079, or (−0.16079, 0.02079)."
+      {
+        "title": "Find each store’s shipping rate",
+        "formula": "\\hat p_i=\\frac{x_i}{n_i}",
+        "work": [
+          "\\hat p_A=\\frac{56}{160}=0.35",
+          "\\hat p_B=\\frac{63}{150}=0.42"
+        ],
+        "why": "Divide the number who chose same-day shipping by all sampled shoppers at that store. The stores have different sample sizes."
+      },
+      {
+        "title": "Subtract the rate at B from A",
+        "formula": "D=\\hat p_A-\\hat p_B",
+        "work": [
+          "D=0.35-0.42=-0.07"
+        ],
+        "why": "The sample rate at A is 7 percentage points lower. Keep the negative sign because the question asks for A minus B."
+      },
+      {
+        "title": "Find both variance terms",
+        "formula": "v_i=\\frac{\\hat p_i(1-\\hat p_i)}{n_i}",
+        "work": [
+          "v_A=\\frac{0.35(0.65)}{160}=0.001421875",
+          "v_B=\\frac{0.42(0.58)}{150}=0.001624"
+        ],
+        "why": "At A, 65% chose another option. At B, 58% did, so each store contributes its own mix of choices to the uncertainty."
+      },
+      {
+        "title": "Find the standard error",
+        "formula": "SE=\\sqrt{v_A+v_B}",
+        "work": [
+          "SE=\\sqrt{0.001421875+0.001624}",
+          "SE\\approx0.055189"
+        ],
+        "why": "Both independent samples contribute uncertainty, even when the difference in their rates is negative. Add the variance terms before taking the square root."
+      },
+      {
+        "title": "Find the critical z value",
+        "formula": "\\frac{\\alpha}{2}=\\frac{1-C}{2}",
+        "work": [
+          "\\frac{1-0.90}{2}=0.05",
+          "1-0.05=0.950",
+          "z^*=1.645"
+        ],
+        "why": "C is the confidence level, so split the remaining area equally between the tails. In a left-area z table, look up one minus the right tail.",
+        "lookup": {
+          "row": "z",
+          "tail": 0.05
+        }
+      },
+      {
+        "title": "Find the margin of error",
+        "formula": "ME=z^*\\times SE",
+        "work": [
+          "ME\\approx 1.645\\times 0.055189",
+          "ME\\approx 0.09079"
+        ],
+        "why": "Both stores have at least ten shoppers in each category, so use the normal approximation. The margin is about 9.08 percentage points."
+      },
+      {
+        "title": "Find both limits",
+        "formula": "D\\pm ME",
+        "work": [
+          "L=-0.07-0.09079\\approx -0.16079",
+          "U=-0.07+0.09079\\approx 0.02079"
+        ],
+        "why": "Zero falls between the two limits. The data allow equal rates, so the sample alone cannot establish a lower rate at A."
+      }
     ],
     "interpret": "We are 90% confident that the rate at A is between 16.08 percentage points lower and 2.08 points higher than at B. The interval includes zero, so a lower rate is not established."
   }

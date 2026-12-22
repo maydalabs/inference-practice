@@ -57,10 +57,66 @@
       ]
     ],
     "steps": [
-      "240 of 400 say yes. The sample proportion is 240 / 400 = 0.60.",
-      "SE = √(0.60 × 0.40 / 400) ≈ 0.024495.",
-      "ME = 1.960 × 0.024495 ≈ 0.04801.",
-      "0.60 ± 0.04801 gives 0.55199 to 0.64801."
+      {
+        "title": "Find the share who said yes",
+        "formula": "\\hat p=\\frac{x}{n}",
+        "work": [
+          "\\hat p=\\frac{240}{400}=0.60",
+          "1-0.60=0.40"
+        ],
+        "why": "The 240 students who said yes are x, and all 400 students surveyed are n. That gives us 60% yes and 40% no."
+      },
+      {
+        "title": "Find the standard error",
+        "formula": "SE=\\sqrt{\\frac{\\hat p(1-\\hat p)}{n}}",
+        "work": [
+          "SE=\\sqrt{\\frac{0.60\\times0.40}{400}}",
+          "=\\sqrt{0.0006}",
+          "\\approx 0.024495"
+        ],
+        "why": "If we surveyed fresh groups of 400 students, the share saying yes would vary. Its typical spread is about 2.45 percentage points."
+      },
+      {
+        "title": "Find the critical z value",
+        "formula": "\\frac{\\alpha}{2}=\\frac{1-C}{2}",
+        "work": [
+          "\\frac{1-0.95}{2}=0.025",
+          "1-0.025=0.975",
+          "z^*=1.960"
+        ],
+        "why": "The middle 95% is our confidence level C, so split the remaining 5% equally between the two tails. Read the z row under 95% in the formula sheet, or look up a left-hand area of 0.975 in a cumulative z table.",
+        "lookup": {
+          "row": "z",
+          "tail": 0.025
+        }
+      },
+      {
+        "title": "Find the margin of error",
+        "formula": "ME=z^*\\times SE",
+        "work": [
+          "ME\\approx 1.960\\times0.024495",
+          "\\approx 0.04801"
+        ],
+        "why": "With 240 yes and 160 no, both counts are large enough for a normal approximation. For 95% confidence, go 1.96 standard errors in each direction, about 4.80 percentage points."
+      },
+      {
+        "title": "Subtract to find the lower limit",
+        "formula": "L=\\hat p-ME",
+        "work": [
+          "L\\approx 0.60-0.04801",
+          "=0.55199\\approx55.20\\%"
+        ],
+        "why": "Start at the sample share and move down by one margin of error. Multiply the decimal by 100 to write the result as a percentage."
+      },
+      {
+        "title": "Add to find the upper limit",
+        "formula": "U=\\hat p+ME",
+        "work": [
+          "U\\approx 0.60+0.04801",
+          "=0.64801\\approx64.80\\%"
+        ],
+        "why": "Start again at 60% and move up by the same amount. As a check, 60% sits halfway between the two limits."
+      }
     ],
     "interpret": "We are 95% confident that between 55.20% and 64.80% of students at this university would buy the pass."
   },
@@ -108,9 +164,56 @@
       ]
     ],
     "steps": [
-      "SE = 30 / √100 = 3 minutes.",
-      "ME = 1.960 × 3 = 5.88 minutes.",
-      "115 − 5.88 = 109.12 and 115 + 5.88 = 120.88."
+      {
+        "title": "Find the standard error",
+        "formula": "SE=\\frac{\\sigma}{\\sqrt n}",
+        "work": [
+          "SE=\\frac{30}{\\sqrt{100}}",
+          "=\\frac{30}{10}=3\\ \\text{min}"
+        ],
+        "why": "The population standard deviation σ is 30 minutes for individual deliveries. Averages of 100 deliveries vary less, by about 3 minutes from sample to sample."
+      },
+      {
+        "title": "Find the critical z value",
+        "formula": "\\frac{\\alpha}{2}=\\frac{1-C}{2}",
+        "work": [
+          "\\frac{1-0.95}{2}=0.025",
+          "1-0.025=0.975",
+          "z^*=1.960"
+        ],
+        "why": "The middle 95% is our confidence level C, so split the remaining 5% equally between the two tails. Read the z row under 95% in the formula sheet, or look up a left-hand area of 0.975 in a cumulative z table.",
+        "lookup": {
+          "row": "z",
+          "tail": 0.025
+        }
+      },
+      {
+        "title": "Find the margin of error",
+        "formula": "ME=z^*\\times SE",
+        "work": [
+          "ME=1.960\\times3",
+          "=5.88\\ \\text{min}"
+        ],
+        "why": "We know the population spread, so we can use z for this large sample. The margin tells us how far to move from the sample average in either direction."
+      },
+      {
+        "title": "Find the lower limit",
+        "formula": "L=\\bar x-ME",
+        "work": [
+          "L=115-5.88",
+          "=109.12\\ \\text{min}"
+        ],
+        "why": "The sample average is 115 minutes. Subtract one margin of error from this starting point."
+      },
+      {
+        "title": "Find the upper limit",
+        "formula": "U=\\bar x+ME",
+        "work": [
+          "U=115+5.88",
+          "=120.88\\ \\text{min}"
+        ],
+        "why": "Add the same margin to 115 minutes. The interval estimates the mean time across all deliveries."
+      }
     ],
     "interpret": "We are 95% confident that the true mean delivery time is between 109.12 and 120.88 minutes."
   },
@@ -167,10 +270,63 @@
       ]
     ],
     "steps": [
-      "df = 16 − 1 = 15. For a 90% interval, each tail has probability 0.05.",
-      "SE = 8 / √16 = 2 hours.",
-      "ME = 1.753 × 2 = 3.506 hours.",
-      "36 ± 3.506 gives 32.494 to 39.506 hours."
+      {
+        "title": "Find the degrees of freedom",
+        "formula": "df=n-1",
+        "work": [
+          "df=16-1=15"
+        ],
+        "why": "The 8-hour standard deviation comes from the sample, so use t for this normally distributed population. Estimating the mean from those same 16 observations uses one degree of freedom."
+      },
+      {
+        "title": "Find the standard error",
+        "formula": "SE=\\frac{s}{\\sqrt n}",
+        "work": [
+          "SE=\\frac{8}{\\sqrt{16}}",
+          "=\\frac{8}{4}=2\\ \\text{hours}"
+        ],
+        "why": "Use the sample standard deviation s of 8 hours to measure spread. Dividing by the square root of 16 estimates how much the average would vary across groups of 16 students."
+      },
+      {
+        "title": "Look up the critical t value",
+        "formula": "\\frac{\\alpha}{2}=\\frac{1-C}{2}",
+        "work": [
+          "\\frac{1-0.90}{2}=0.05",
+          "t^*=1.753"
+        ],
+        "why": "The middle 90% leaves 10% to split between two tails. Use row 15 of the t table and the column for a one-tail area of 0.05, labelled 90% confidence on the formula sheet.",
+        "lookup": {
+          "row": "t15",
+          "tail": 0.05
+        }
+      },
+      {
+        "title": "Find the margin of error",
+        "formula": "ME=t^*\\times SE",
+        "work": [
+          "ME=1.753\\times2",
+          "=3.506\\ \\text{hours}"
+        ],
+        "why": "The table value counts standard errors. Multiplying it by the 2-hour standard error gives us a distance in hours."
+      },
+      {
+        "title": "Find the lower limit",
+        "formula": "L=\\bar x-ME",
+        "work": [
+          "L=36-3.506=32.494",
+          "\\approx32.49\\ \\text{hours}"
+        ],
+        "why": "Now use 36 hours, the sample mean. Subtract the full margin before rounding to two decimals."
+      },
+      {
+        "title": "Find the upper limit",
+        "formula": "U=\\bar x+ME",
+        "work": [
+          "U=36+3.506=39.506",
+          "\\approx39.51\\ \\text{hours}"
+        ],
+        "why": "The upper limit is equally far above 36 hours. You can check that the midpoint of the two limits is 36."
+      }
     ],
     "interpret": "We are 90% confident that the true mean weekly study time is between 32.49 and 39.51 hours."
   },
@@ -232,10 +388,66 @@
       ]
     ],
     "steps": [
-      "72 / 225 = 0.32. The remaining proportion is 0.68.",
-      "SE = √(0.32 × 0.68 / 225) ≈ 0.031098.",
-      "ME = 2.576 × 0.031098 ≈ 0.08011.",
-      "0.32 ± 0.08011 gives 0.23989 to 0.40011."
+      {
+        "title": "Find the share who brought a cup",
+        "formula": "\\hat p=\\frac{x}{n}",
+        "work": [
+          "\\hat p=\\frac{72}{225}=0.32",
+          "1-0.32=0.68"
+        ],
+        "why": "Use the 225 customers we actually sampled as the denominator. The 72 who brought a cup make up 32%, leaving 68% who did not."
+      },
+      {
+        "title": "Find the standard error",
+        "formula": "SE=\\sqrt{\\frac{\\hat p(1-\\hat p)}{n}}",
+        "work": [
+          "SE=\\sqrt{\\frac{0.32\\times0.68}{225}}",
+          "=\\sqrt{\\frac{0.2176}{225}}",
+          "\\approx0.0310984"
+        ],
+        "why": "The standard error estimates how much the sample share would vary across new samples. The 225 customers are a small fraction of the list, so we can use the usual formula."
+      },
+      {
+        "title": "Find the critical z value",
+        "formula": "\\frac{\\alpha}{2}=\\frac{1-C}{2}",
+        "work": [
+          "\\frac{1-0.99}{2}=0.005",
+          "1-0.005=0.995",
+          "z^*=2.576"
+        ],
+        "why": "The middle 99% is our confidence level C, so split the remaining 1% equally between the two tails. Read the z row under 99% in the formula sheet, or look up a left-hand area of 0.995 in a cumulative z table.",
+        "lookup": {
+          "row": "z",
+          "tail": 0.005
+        }
+      },
+      {
+        "title": "Find the margin of error",
+        "formula": "ME=z^*\\times SE",
+        "work": [
+          "ME\\approx2.576\\times0.0310984",
+          "\\approx0.08011"
+        ],
+        "why": "With 72 cup users and 153 others, both counts support a normal approximation. For 99% confidence, move 2.576 standard errors either way, about 8.01 percentage points."
+      },
+      {
+        "title": "Find the lower limit",
+        "formula": "L=\\hat p-ME",
+        "work": [
+          "L\\approx0.32-0.08011",
+          "=0.23989\\approx23.99\\%"
+        ],
+        "why": "Subtract the margin from the sample proportion. Multiply by 100 to express this lower limit as a percentage."
+      },
+      {
+        "title": "Find the upper limit",
+        "formula": "U=\\hat p+ME",
+        "work": [
+          "U\\approx0.32+0.08011",
+          "=0.40011\\approx40.01\\%"
+        ],
+        "why": "Add the same margin to 32%. Both limits describe our estimate for all customers on the list."
+      }
     ],
     "interpret": "We are 99% confident that between 23.99% and 40.01% of the customers on the list brought a reusable cup on their last visit."
   },
@@ -286,9 +498,54 @@
       ]
     ],
     "steps": [
-      "df = 25 − 1 = 24 and SE = 12 / √25 = 2.4 mL.",
-      "ME = 2.064 × 2.4 = 4.9536 mL.",
-      "Width = 2 × 4.9536 = 9.9072 mL."
+      {
+        "title": "Find the degrees of freedom",
+        "formula": "df=n-1",
+        "work": [
+          "df=25-1=24"
+        ],
+        "why": "The fill volumes are normal and we estimated their spread from 25 cups, so we use a t interval. Estimating the mean from those cups costs one degree of freedom."
+      },
+      {
+        "title": "Find the standard error",
+        "formula": "SE=\\frac{s}{\\sqrt n}",
+        "work": [
+          "SE=\\frac{12}{\\sqrt{25}}",
+          "=\\frac{12}{5}=2.4\\ \\text{mL}"
+        ],
+        "why": "The 12 mL describes how individual cups differ. The 2.4 mL estimates how much averages of 25 cups would vary."
+      },
+      {
+        "title": "Look up the critical t value",
+        "formula": "\\frac{\\alpha}{2}=\\frac{1-C}{2}",
+        "work": [
+          "\\frac{1-0.95}{2}=0.025",
+          "t^*=2.064"
+        ],
+        "why": "The middle 95% leaves 5% to split between two tails. Use row 24 of the t table and the column for a one-tail area of 0.025, labelled 95% confidence on the formula sheet.",
+        "lookup": {
+          "row": "t24",
+          "tail": 0.025
+        }
+      },
+      {
+        "title": "Find the margin of error",
+        "formula": "ME=t^*\\times SE",
+        "work": [
+          "ME=2.064\\times2.4",
+          "=4.9536\\ \\text{mL}"
+        ],
+        "why": "The margin measures the distance from the mean of 135 mL to just one end of the interval. Keep all four decimals for the next calculation."
+      },
+      {
+        "title": "Double the margin for the full width",
+        "formula": "W=2\\times ME",
+        "work": [
+          "W=2\\times4.9536",
+          "=9.9072\\approx9.91\\ \\text{mL}"
+        ],
+        "why": "The full distance includes one margin below the mean and one above it. That is why the mean itself drops out of the width calculation."
+      }
     ],
     "interpret": "The 95% interval extends about 4.95 mL on each side of 135 mL. Its full width is about 9.91 mL."
   },
@@ -340,10 +597,59 @@
       ]
     ],
     "steps": [
-      "df = 11 − 1 = 10. The sample variance is 8² = 64 min².",
-      "The common numerator is 10 × 64 = 640.",
-      "Lower limit = 640 / 20.483 ≈ 31.25 min².",
-      "Upper limit = 640 / 3.247 ≈ 197.11 min²."
+      {
+        "title": "Find the degrees of freedom",
+        "formula": "df=n-1",
+        "work": [
+          "df=11-1=10"
+        ],
+        "why": "We want a variance interval and repair times are normally distributed, so use the chi-square table. Its row depends on the 11 sampled repairs."
+      },
+      {
+        "title": "Square the sample standard deviation",
+        "formula": "s^2=s\\times s",
+        "work": [
+          "s^2=8\\times8=64\\ \\text{min}^2"
+        ],
+        "why": "The question gives a standard deviation in minutes. Squaring it gives the sample variance in minutes squared."
+      },
+      {
+        "title": "Find the two chi-square cutoffs",
+        "formula": "\\frac{\\alpha}{2}=\\frac{1-C}{2}",
+        "work": [
+          "\\frac{1-0.95}{2}=0.025",
+          "\\chi^2_{\\mathrm{low}}=3.247",
+          "\\chi^2_{\\mathrm{high}}=20.483"
+        ],
+        "why": "Leave 2.5% in each tail. In row 10 of a cumulative chi-square table, read the 0.025 and 0.975 columns for the two supplied cutoffs."
+      },
+      {
+        "title": "Calculate the common numerator",
+        "formula": "(n-1)s^2",
+        "work": [
+          "(11-1)\\times64",
+          "=10\\times64=640"
+        ],
+        "why": "Both limits use the same numerator. Multiply the degrees of freedom by the sample variance once."
+      },
+      {
+        "title": "Find the lower limit",
+        "formula": "L=\\frac{(n-1)s^2}{\\chi^2_{\\mathrm{high}}}",
+        "work": [
+          "L=\\frac{640}{20.483}",
+          "\\approx31.25\\ \\text{min}^2"
+        ],
+        "why": "Dividing 640 by the larger cutoff gives the smaller result. That makes it the lower limit."
+      },
+      {
+        "title": "Find the upper limit",
+        "formula": "U=\\frac{(n-1)s^2}{\\chi^2_{\\mathrm{low}}}",
+        "work": [
+          "U=\\frac{640}{3.247}",
+          "\\approx197.11\\ \\text{min}^2"
+        ],
+        "why": "Divide by the smaller cutoff for the larger result. A chi-square interval can extend much farther on one side of the sample variance."
+      }
     ],
     "interpret": "We are 95% confident that the population variance of repair times is between 31.25 and 197.11 min²."
   },
@@ -393,9 +699,48 @@
       ]
     ],
     "steps": [
-      "Use p₀ = 0.30 and E = 0.04.",
-      "n₀ = 0.30 × 0.70 × (1.960 / 0.04)² = 504.21.",
-      "Round up to 505."
+      {
+        "title": "Convert the survey figures to decimals",
+        "formula": "\\text{Decimal}=\\frac{\\text{percent}}{100}",
+        "work": [
+          "p_0=\\frac{30}{100}=0.30",
+          "1-p_0=0.70",
+          "E=\\frac{4}{100}=0.04"
+        ],
+        "why": "Use the pilot survey’s 30% as the planning proportion. The city wants a margin E of four percentage points on either side."
+      },
+      {
+        "title": "Find the critical z value",
+        "formula": "\\frac{\\alpha}{2}=\\frac{1-C}{2}",
+        "work": [
+          "\\frac{1-0.95}{2}=0.025",
+          "1-0.025=0.975",
+          "z^*=1.960"
+        ],
+        "why": "The middle 95% is our confidence level C, so split the remaining 5% equally between the two tails. Read the z row under 95% in the formula sheet, or look up a left-hand area of 0.975 in a cumulative z table.",
+        "lookup": {
+          "row": "z",
+          "tail": 0.025
+        }
+      },
+      {
+        "title": "Calculate the sample size",
+        "formula": "n_0=p_0(1-p_0)\\left(\\frac{z^*}{E}\\right)^2",
+        "work": [
+          "n_0=0.30(0.70)\\left(\\frac{1.960}{0.04}\\right)^2",
+          "=0.21\\times49^2",
+          "=0.21\\times2401=504.21"
+        ],
+        "why": "The question gives the target margin and asks how many people to survey. Solving the proportion margin formula for sample size gives this calculation."
+      },
+      {
+        "title": "Round up to a whole number",
+        "formula": "n=\\lceil n_0\\rceil",
+        "work": [
+          "n=\\lceil 504.21\\rceil=505"
+        ],
+        "why": "The brackets mean “round up.” With 504 commuters, the sample would be too small for the target margin, so use 505."
+      }
     ],
     "interpret": "Based on the pilot estimate, the city should plan for at least 505 completed responses."
   },
@@ -445,9 +790,55 @@
       ]
     ],
     "steps": [
-      "Set p₀ = 0.50 and E = 0.05.",
-      "n₀ = 0.50 × 0.50 × (1.645 / 0.05)² = 270.6025.",
-      "Round up to 271."
+      {
+        "title": "Choose a planning proportion",
+        "formula": "p_0(1-p_0)\\leq0.25",
+        "work": [
+          "p_0=0.50",
+          "0.50(1-0.50)=0.25"
+        ],
+        "why": "We have no earlier survey to guide us. An even split gives the largest possible product and therefore the largest required sample for this formula."
+      },
+      {
+        "title": "Convert the target margin",
+        "formula": "E=\\frac{\\text{percentage points}}{100}",
+        "work": [
+          "E=\\frac{5}{100}=0.05"
+        ],
+        "why": "Five percentage points is the allowed distance from the estimated share to either end of the interval. Use the decimal form in the formula."
+      },
+      {
+        "title": "Find the critical z value",
+        "formula": "\\frac{\\alpha}{2}=\\frac{1-C}{2}",
+        "work": [
+          "\\frac{1-0.90}{2}=0.05",
+          "1-0.05=0.950",
+          "z^*=1.645"
+        ],
+        "why": "The middle 90% is our confidence level C, so split the remaining 10% equally between the two tails. Read the z row under 90% in the formula sheet, or look up a left-hand area of 0.950 in a cumulative z table.",
+        "lookup": {
+          "row": "z",
+          "tail": 0.05
+        }
+      },
+      {
+        "title": "Calculate the sample size",
+        "formula": "n_0=p_0(1-p_0)\\left(\\frac{z^*}{E}\\right)^2",
+        "work": [
+          "n_0=0.50(0.50)\\left(\\frac{1.645}{0.05}\\right)^2",
+          "=0.25\\times32.9^2",
+          "=0.25\\times1082.41=270.6025"
+        ],
+        "why": "We want to know how many responses would keep the margin at most 0.05. This formula uses the target margin to work backward to the sample size."
+      },
+      {
+        "title": "Round up to a whole number",
+        "formula": "n=\\lceil n_0\\rceil",
+        "work": [
+          "n=\\lceil 270.6025\\rceil=271"
+        ],
+        "why": "The brackets mean “round up.” With 270 responses, the sample would be too small for the target margin, so use 271."
+      }
     ],
     "interpret": "Plan for at least 271 completed responses to meet the target precision under the normal approximation."
   },
@@ -490,9 +881,55 @@
       ]
     ],
     "steps": [
-      "Use σ = 18 euros and E = 4 euros.",
-      "n₀ = (2.576 × 18 / 4)² = 134.374464.",
-      "Round up to 135."
+      {
+        "title": "Write the target margin",
+        "formula": "E=z^*\\frac{\\sigma}{\\sqrt n}",
+        "work": [
+          "E=4,\\quad\\sigma=18",
+          "4=z^*\\frac{18}{\\sqrt n}"
+        ],
+        "why": "The fleet wants the mean estimate within 4 euros, so E is 4 euros. We know the population spread is 18 euros, which lets us plan with z."
+      },
+      {
+        "title": "Find the critical z value",
+        "formula": "\\frac{\\alpha}{2}=\\frac{1-C}{2}",
+        "work": [
+          "\\frac{1-0.99}{2}=0.005",
+          "1-0.005=0.995",
+          "z^*=2.576"
+        ],
+        "why": "The middle 99% is our confidence level C, so split the remaining 1% equally between the two tails. Read the z row under 99% in the formula sheet, or look up a left-hand area of 0.995 in a cumulative z table.",
+        "lookup": {
+          "row": "z",
+          "tail": 0.005
+        }
+      },
+      {
+        "title": "Isolate the square root of sample size",
+        "formula": "\\sqrt{n_0}=\\frac{z^*\\sigma}{E}",
+        "work": [
+          "\\sqrt{n_0}=\\frac{2.576\\times18}{4}",
+          "=\\frac{46.368}{4}=11.592"
+        ],
+        "why": "Multiply both sides of the margin formula by the square root of n and divide by the target margin. The result is the square root of the required sample size."
+      },
+      {
+        "title": "Square the result",
+        "formula": "n_0=\\left(\\frac{z^*\\sigma}{E}\\right)^2",
+        "work": [
+          "n_0=11.592^2",
+          "=134.374464"
+        ],
+        "why": "Squaring reverses the square root. This gives the required sample size before rounding."
+      },
+      {
+        "title": "Round up to a whole number",
+        "formula": "n=\\lceil n_0\\rceil",
+        "work": [
+          "n=\\lceil 134.374464\\rceil=135"
+        ],
+        "why": "The brackets mean “round up.” With 134 vans, the sample would be too small for the target margin, so use 135."
+      }
     ],
     "interpret": "The company should randomly sample at least 135 vans to meet its 4 euro margin of error."
   }

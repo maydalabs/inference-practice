@@ -48,7 +48,6 @@ function go(idx,initial=false){
       results();save();
     });
   });
-  el('solution').innerHTML='<h3>Worked solution</h3><ol>'+q.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol><p><b>Interpretation</b><br>'+esc(q.interpret)+'</p>';
   reveal(false);
   results();
   visual(q);
@@ -87,11 +86,56 @@ function results(){
   el('submit').innerHTML=success?'Next question'+icon('arrow'):'Check answers'+icon('check');
   return success;
 }
+let singleStep=false;
+let stepIndex=0;
+function renderSolution(index=0){
+  const {steps,interpret}=current();
+  const last=steps.length-1;
+  stepIndex=Math.min(Math.max(0,index),last);
+  el('whole').setAttribute('aria-pressed',String(!singleStep));
+  el('single').setAttribute('aria-pressed',String(singleStep));
+  el('walkthrough').innerHTML=steps.map((step,i)=>{
+    if(singleStep && stepIndex!==i)return '';
+    return '<section class="worked-step">'+
+      '<h3 tabindex="-1"><span>'+ (i+1) +'</span>'+esc(step.title)+'</h3>'+
+      '<dl><dt>Formula</dt><dd>'+step.formula+'</dd>'+
+      '<dt>Plug in</dt><dd>'+step.work.join('')+'</dd></dl>'+
+      '<p><strong>Why?</strong> '+esc(step.why)+'</p>'+
+      (step.lookup?criticalTable(step.lookup):'')+'</section>';
+  }).join('');
+  const finished=!singleStep || stepIndex===last;
+  el('conclusion').hidden=!finished;
+  el('interpretation').textContent=finished?interpret:'';
+  el('stepNav').hidden=!singleStep;
+  el('stepCount').textContent=singleStep?'Step '+(stepIndex+1)+' of '+steps.length:'';
+  el('backStep').disabled=stepIndex===0;
+  el('forwardStep').disabled=stepIndex===last;
+}
 function reveal(open){
   el('solution').hidden=!open;
   el('show').textContent=open?'Hide steps':'Show steps';
   el('show').setAttribute('aria-expanded',String(open));
+  if(open){
+    renderSolution();
+    el('solution').scrollIntoView({block:'start'});
+  }else{
+    el('walkthrough').replaceChildren();
+    el('interpretation').textContent='';
+  }
 }
+function changeStep(delta){
+  renderSolution(stepIndex+delta);
+  el('walkthrough').querySelector('h3').focus({preventScroll:true});
+  el('solution').scrollIntoView({block:'start'});
+}
+el('single').onclick=()=>{if(!singleStep){singleStep=true;renderSolution()}};
+el('whole').onclick=()=>{if(singleStep){singleStep=false;renderSolution()}};
+el('backStep').onclick=()=>changeStep(-1);
+el('forwardStep').onclick=()=>changeStep(1);
+el('toAnswers').onclick=()=>{
+  el('answer0').focus({preventScroll:true});
+  el('answerForm').scrollIntoView({block:'start'});
+};
 el('answerForm').onsubmit=e=>{
   e.preventDefault();
   const q=current(),w=entry();
@@ -101,7 +145,7 @@ el('answerForm').onsubmit=e=>{
   if(!w.checks.some(v=>v!=null)){el('feedback').textContent='Enter at least one answer to check.';el('answer0').focus()}
   save();
 };
-el('show').onclick=()=>{reveal(el('solution').hidden);if(!el('solution').hidden)el('solution').scrollIntoView({block:'nearest'})};
+el('show').onclick=()=>reveal(el('solution').hidden);
 el('previous').onclick=()=>go(state.pos-1);
 el('next').onclick=()=>go(state.pos+1);
 el('shuffleButton').onclick=()=>{
@@ -138,8 +182,39 @@ el('position').onclick=el('bankButton').onclick=()=>{
   });
   showDrawer('Question bank',html);
 };
-const table='<table><thead><tr><th>Confidence</th><th>90%</th><th>95%</th><th>99%</th></tr></thead><tbody>'+
-  [['Each tail','0.05','0.025','0.005'],['z*','1.645','1.960','2.576'],['t* · df 4','2.132','2.776','4.604'],['t* · df 8','1.860','2.306','3.355'],['t* · df 15','1.753','2.131','2.947'],['t* · df 18','1.734','2.101','2.878'],['t* · df 24','1.711','2.064','2.797'],['t* · df 35','1.690','2.030','2.724']].map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const tailAreas=[0.05,0.025,0.005];
+const criticalValues={
+  z:  [1.645,1.960,2.576],
+  t4: [2.132,2.776,4.604],
+  t8: [1.860,2.306,3.355],
+  t14:[1.761,2.145,2.977],
+  t15:[1.753,2.131,2.947],
+  t18:[1.734,2.101,2.878],
+  t24:[1.711,2.064,2.797],
+  t35:[1.690,2.030,2.724]
+};
+function criticalTable(lookup){
+  const keys=Object.keys(criticalValues);
+  const selected=keys.indexOf(lookup?.row);
+  const column=tailAreas.indexOf(lookup?.tail);
+  const label=k=>k==='z'?'z*':'t* · df '+k.slice(1);
+  const header=lookup?'One tail':'Confidence';
+  const values=lookup?tailAreas:['90%','95%','99%'];
+  const rows=lookup?keys.slice(Math.max(0,selected-1),selected+2):keys;
+  const heading=values.map((v,i)=>'<th scope="col"'+(i===column?' class="selected"':'')+'>'+v+'</th>').join('');
+  const body=rows.map(k=>{
+    const active=lookup?.row===k;
+    const cells=criticalValues[k].map((v,i)=>{
+      const cls=active&&i===column?'hit':active||i===column?'selected':'';
+      return '<td class="'+cls+'">'+v.toFixed(3)+'</td>';
+    }).join('');
+    return '<tr><th scope="row"'+(active?' class="selected"':'')+'>'+label(k)+'</th>'+cells+'</tr>';
+  }).join('');
+  const caption=lookup?'<caption>Positive cutoffs by upper-tail area</caption>':'';
+  const tails=lookup?'':'<tr><th scope="row">Each tail</th>'+tailAreas.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+  return '<table class="cutoffs">'+caption+'<thead><tr><th scope="col">'+header+'</th>'+heading+'</tr></thead><tbody>'+tails+body+'</tbody></table>';
+}
+const table=criticalTable();
 el('allFormulas').onclick=()=>{
   let html='<p class="note">Choose a method to see the formulas or open a matching exercise.</p>'+
   '<details><summary>What do the symbols mean?</summary><p>n is sample size. x counts successes. x̄ is the sample average. μ is the population mean. s is the sample standard deviation and σ is the population standard deviation. A squared standard deviation is a variance.</p><p>p̂ is a sample proportion. p₀ is a reference proportion. SE measures how much an estimate fluctuates from sample to sample. ME is the distance from the estimate to either end of a symmetric interval.</p><p>df means degrees of freedom. H₀ is the null hypothesis, H₁ is the alternative. α is the significance level in a test. Critical subscripts here use area to the left.</p></details>'+

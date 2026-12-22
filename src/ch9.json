@@ -50,9 +50,55 @@
       ]
     ],
     "steps": [
-      "H₀ is μ ≥ 500 and H₁ is μ < 500. Use the boundary 500 in the calculation.",
-      "SE = 12 / √64 = 1.5 mL.",
-      "z = (497 − 500) / 1.5 = −2. The value is below −1.645, so reject H₀."
+      {
+        "title": "Write the hypotheses",
+        "formula": "H_1\\colon \\mu < \\mu_0",
+        "work": [
+          "H_0\\colon \\mu \\ge 500",
+          "H_1\\colon \\mu < 500"
+        ],
+        "why": "“Less than” puts the claim in H₁, the alternative. The null H₀ includes equality, so use 500 mL as the starting point."
+      },
+      {
+        "title": "Find the standard error",
+        "formula": "SE=\\frac{\\sigma}{\\sqrt n}",
+        "work": [
+          "SE=\\frac{12}{\\sqrt{64}}",
+          "=\\frac{12}{8}=1.5\\ \\mathrm{mL}"
+        ],
+        "why": "We know the population standard deviation, so we can use z. Dividing by √64 gives the typical variation in the average of 64 fills."
+      },
+      {
+        "title": "Measure the shortfall",
+        "formula": "z=\\frac{\\bar x-\\mu_0}{SE}",
+        "work": [
+          "z=\\frac{497-500}{1.5}",
+          "=\\frac{-3}{1.5}=-2"
+        ],
+        "why": "The average fill is 3 mL below the target. That puts it two standard errors below 500, which explains the minus sign."
+      },
+      {
+        "title": "Choose the left cutoff",
+        "formula": "c=-z_{1-\\alpha}",
+        "work": [
+          "1-0.05=0.95",
+          "c=-z_{0.95}=-1.645"
+        ],
+        "why": "We only care about underfilling, so all 5% goes in the left tail. Pick the negative cutoff from the pair given in the question.",
+        "lookup": {
+          "row": "z",
+          "tail": 0.05
+        }
+      },
+      {
+        "title": "Make the decision",
+        "formula": "\\text{Reject } H_0 \\text{ if } z<c",
+        "work": [
+          "-2<-1.645",
+          "\\text{Reject } H_0"
+        ],
+        "why": "On the number line, −2 is farther left than −1.645. The sample lies in the region where we reject the null."
+      }
     ],
     "interpret": "The sample provides evidence at the 5% level that the mean fill is below 500 mL."
   },
@@ -117,10 +163,52 @@
       ]
     ],
     "steps": [
-      "H₀ is μ = 80 and H₁ is μ ≠ 80.",
-      "SE = 20 / √100 = 2. Then z = (83.60 − 80) / 2 = 1.80.",
-      "The right tail is 1 − 0.9641 = 0.0359. Both tails total 2 × 0.0359 = 0.0718.",
-      "Since 0.0718 > 0.05, fail to reject H₀."
+      {
+        "title": "Write the hypotheses",
+        "formula": "H_1\\colon \\mu \\ne \\mu_0",
+        "work": [
+          "H_0\\colon \\mu = 80",
+          "H_1\\colon \\mu \\ne 80"
+        ],
+        "why": "“Differs” includes bills above or below $80. The null H₀ says the true average is $80, and H₁ allows a change in either direction."
+      },
+      {
+        "title": "Find the standard error",
+        "formula": "SE=\\frac{\\sigma}{\\sqrt n}",
+        "work": [
+          "SE=\\frac{20}{\\sqrt{100}}",
+          "=\\frac{20}{10}=2"
+        ],
+        "why": "The $20 spread describes individual bills in the population, so use z. Averages of 100 bills have a standard error of $2."
+      },
+      {
+        "title": "Measure the gap",
+        "formula": "z=\\frac{\\bar x-\\mu_0}{SE}",
+        "work": [
+          "z=\\frac{83.60-80}{2}",
+          "=\\frac{3.60}{2}=1.80"
+        ],
+        "why": "The sample mean is $3.60 above the claimed mean. Dividing by $2 tells us that the gap is 1.80 standard errors."
+      },
+      {
+        "title": "Find the two-sided p-value",
+        "formula": "p\\text{-value}=2[1-\\Phi(|z|)]",
+        "work": [
+          "\\Phi(1.80)=0.9641",
+          "1-0.9641=0.0359",
+          "2\\times 0.0359=0.0718"
+        ],
+        "why": "The supplied table value gives the area to the left of 1.80. Subtract it from 1 to get the right tail, then double it because a drop of the same size also counts."
+      },
+      {
+        "title": "Make the decision",
+        "formula": "\\text{Reject } H_0 \\text{ if } p\\text{-value}\\le\\alpha",
+        "work": [
+          "0.0718>0.05",
+          "\\text{Fail to reject } H_0"
+        ],
+        "why": "If the true mean were $80, the chance of a gap at least this large in either direction would be about 7.18%. That exceeds our 5% threshold."
+      }
     ],
     "interpret": "At the 5% level, the sample gives insufficient evidence that the population mean bill differs from $80."
   },
@@ -184,9 +272,63 @@
       ]
     ],
     "steps": [
-      "H₀ is μ ≤ 10 and H₁ is μ > 10.",
-      "Use 16 − 1 = 15 degrees of freedom. SE = 4 / √16 = 1 minute.",
-      "t = (12.2 − 10) / 1 = 2.2. This exceeds 1.753, so reject H₀."
+      {
+        "title": "Write the hypotheses",
+        "formula": "H_1\\colon \\mu > \\mu_0",
+        "work": [
+          "H_0\\colon \\mu \\le 10",
+          "H_1\\colon \\mu > 10"
+        ],
+        "why": "“Above” puts longer waits in H₁, the alternative. The null H₀ covers waits averaging 10 minutes or less."
+      },
+      {
+        "title": "Find the degrees of freedom",
+        "formula": "df=n-1",
+        "work": [
+          "df=16-1=15"
+        ],
+        "why": "The standard deviation comes from the 16 trips, so we use t. Estimating the mean from those same trips costs one degree of freedom."
+      },
+      {
+        "title": "Estimate the standard error",
+        "formula": "SE=\\frac{s}{\\sqrt n}",
+        "work": [
+          "SE=\\frac{4}{\\sqrt{16}}",
+          "=\\frac{4}{4}=1\\ \\mathrm{min}"
+        ],
+        "why": "The 4 minutes describe how much individual trips vary. The average of 16 trips varies less, so we divide by the square root of 16."
+      },
+      {
+        "title": "Measure the extra wait",
+        "formula": "t=\\frac{\\bar x-\\mu_0}{SE}",
+        "work": [
+          "t=\\frac{12.2-10}{1}",
+          "=\\frac{2.2}{1}=2.2"
+        ],
+        "why": "The sample mean is 2.2 minutes above 10. With a standard error of 1 minute, that gap is 2.2 standard errors."
+      },
+      {
+        "title": "Read the right cutoff",
+        "formula": "c=t_{1-\\alpha,df}",
+        "work": [
+          "1-0.05=0.95",
+          "c=t_{0.95,15}=1.753"
+        ],
+        "why": "Longer waits put all 5% in the right tail, leaving 95% on the left. On a t table labeled by upper-tail area, use row 15 and column 0.05.",
+        "lookup": {
+          "row": "t15",
+          "tail": 0.05
+        }
+      },
+      {
+        "title": "Make the decision",
+        "formula": "\\text{Reject } H_0 \\text{ if } t>c",
+        "work": [
+          "2.2>1.753",
+          "\\text{Reject } H_0"
+        ],
+        "why": "Our statistic passes the positive cutoff. The sample points to a mean wait above 10 minutes."
+      }
     ],
     "interpret": "There is evidence at the 5% level that passengers wait more than 10 minutes on average."
   },
@@ -250,10 +392,64 @@
       ]
     ],
     "steps": [
-      "H₀ is μ = 120 and H₁ is μ ≠ 120.",
-      "Use 25 − 1 = 24 degrees of freedom. Each tail has 0.05 / 2 = 0.025, so the cutoffs are ±2.064.",
-      "SE = 10 / √25 = 2 seconds. Then t = (124 − 120) / 2 = 2.",
-      "The absolute statistic is below 2.064. Fail to reject H₀."
+      {
+        "title": "Write the hypotheses",
+        "formula": "H_1\\colon \\mu \\ne \\mu_0",
+        "work": [
+          "H_0\\colon \\mu = 120",
+          "H_1\\colon \\mu \\ne 120"
+        ],
+        "why": "“Changed” allows a faster or slower brew. H₀ keeps the original mean at 120 seconds and H₁ covers both directions."
+      },
+      {
+        "title": "Estimate the standard error",
+        "formula": "SE=\\frac{s}{\\sqrt n}",
+        "work": [
+          "SE=\\frac{10}{\\sqrt{25}}",
+          "=\\frac{10}{5}=2\\ \\mathrm{s}"
+        ],
+        "why": "The 10 seconds are the sample standard deviation, so use t. Dividing by √25 estimates how much an average of 25 brews varies."
+      },
+      {
+        "title": "Find the degrees of freedom",
+        "formula": "df=n-1",
+        "work": [
+          "df=25-1=24"
+        ],
+        "why": "We used the same sample to estimate the mean and spread. Subtract one from the number of brews to find the t-table row."
+      },
+      {
+        "title": "Split the 5% across both tails",
+        "formula": "c=t_{1-\\alpha/2,df}",
+        "work": [
+          "\\frac{0.05}{2}=0.025",
+          "1-0.025=0.975",
+          "c=t_{0.975,24}=2.064"
+        ],
+        "why": "Each direction gets 2.5%. Use row 24 and the upper-tail column 0.025, which gives the positive cutoff 2.064.",
+        "lookup": {
+          "row": "t24",
+          "tail": 0.025
+        }
+      },
+      {
+        "title": "Measure the change",
+        "formula": "t=\\frac{\\bar x-\\mu_0}{SE}",
+        "work": [
+          "t=\\frac{124-120}{2}",
+          "=\\frac{4}{2}=2"
+        ],
+        "why": "The sample average is 4 seconds above 120. Each standard error is 2 seconds, so this is a gap of two standard errors."
+      },
+      {
+        "title": "Make the decision",
+        "formula": "\\text{Reject } H_0 \\text{ if } |t|>c",
+        "work": [
+          "|2|=2<2.064",
+          "\\text{Fail to reject } H_0"
+        ],
+        "why": "Either direction counts, so compare the size of t with the positive cutoff. The observed change falls just short of it."
+      }
     ],
     "interpret": "At the 5% level, we lack sufficient evidence of a change in mean brew time."
   },
@@ -319,9 +515,64 @@
       ]
     ],
     "steps": [
-      "H₀ is p ≤ 0.50 and H₁ is p > 0.50. Under the boundary value we expect 200 supporters and 200 others.",
-      "The sample share is 220 / 400 = 0.55. SE₀ = √(0.50 × 0.50 / 400) = 0.025.",
-      "z = (0.55 − 0.50) / 0.025 = 2. Since 2 > 1.645, reject H₀."
+      {
+        "title": "Write the hypotheses",
+        "formula": "H_1\\colon p > p_0",
+        "work": [
+          "H_0\\colon p \\le 0.50",
+          "H_1\\colon p > 0.50"
+        ],
+        "why": "“Majority” means more than half of all students. Put that claim in H₁ and include exactly half in H₀."
+      },
+      {
+        "title": "Find the sample proportion",
+        "formula": "\\hat p=\\frac{x}{n}",
+        "work": [
+          "\\hat p=\\frac{220}{400}=0.55=55\\%"
+        ],
+        "why": "Count the 220 students who supported the plan in the numerator. Use all 400 students surveyed in the denominator."
+      },
+      {
+        "title": "Check the expected counts",
+        "formula": "np_0,\\quad n(1-p_0)",
+        "work": [
+          "400(0.50)=200",
+          "400(1-0.50)=200"
+        ],
+        "why": "At the 50% boundary we expect 200 supporters and 200 others. Both counts exceed 10, so a normal approximation is reasonable."
+      },
+      {
+        "title": "Find the null standard error",
+        "formula": "SE_0=\\sqrt{\\frac{p_0(1-p_0)}{n}}",
+        "work": [
+          "SE_0=\\sqrt{\\frac{0.50(1-0.50)}{400}}",
+          "=\\sqrt{0.000625}=0.025"
+        ],
+        "why": "We are testing how surprising our sample would be at 50% support. That is why both factors inside the square root use the claimed share of 0.50."
+      },
+      {
+        "title": "Measure the gap in support",
+        "formula": "z=\\frac{\\hat p-p_0}{SE_0}",
+        "work": [
+          "z=\\frac{0.55-0.50}{0.025}",
+          "=\\frac{0.05}{0.025}=2"
+        ],
+        "why": "The sample is 5 percentage points above half. Each standard error is 2.5 points, so the gap is two standard errors."
+      },
+      {
+        "title": "Make the decision",
+        "formula": "\\text{Reject } H_0 \\text{ if } z>z_{1-\\alpha}",
+        "work": [
+          "z_{0.95}=1.645",
+          "2>1.645",
+          "\\text{Reject } H_0"
+        ],
+        "why": "A majority puts all 5% in the right tail. The statistic exceeds the supplied upper cutoff, supporting the majority claim.",
+        "lookup": {
+          "row": "z",
+          "tail": 0.05
+        }
+      }
     ],
     "interpret": "At the 5% level, the survey supports the claim that more than half of all students favor lockers."
   },
@@ -388,10 +639,59 @@
       ]
     ],
     "steps": [
-      "H₀ is p ≥ 0.20 and H₁ is p < 0.20. At the boundary the expected counts are 80 and 320.",
-      "The sample share is 68 / 400 = 0.17. SE₀ = √(0.20 × 0.80 / 400) = 0.02.",
-      "z = (0.17 − 0.20) / 0.02 = −1.50. The left tail is Φ(−1.50) = 1 − 0.9332 = 0.0668.",
-      "Since 0.0668 > 0.05, fail to reject H₀."
+      {
+        "title": "Write the hypotheses",
+        "formula": "H_1\\colon p < p_0",
+        "work": [
+          "H_0\\colon p \\ge 0.20",
+          "H_1\\colon p < 0.20"
+        ],
+        "why": "“Fallen below” puts the claim in the left tail. H₀ includes 20% or higher, and H₁ covers rates below 20%."
+      },
+      {
+        "title": "Find the sample proportion",
+        "formula": "\\hat p=\\frac{x}{n}",
+        "work": [
+          "\\hat p=\\frac{68}{400}=0.17=17\\%"
+        ],
+        "why": "The 68 paying customers are part of the 400 trial users. Our sample rate is 17%, three percentage points below 20%."
+      },
+      {
+        "title": "Find the null standard error",
+        "formula": "SE_0=\\sqrt{\\frac{p_0(1-p_0)}{n}}",
+        "work": [
+          "SE_0=\\sqrt{\\frac{0.20(1-0.20)}{400}}",
+          "=\\sqrt{0.0004}=0.02"
+        ],
+        "why": "At the claimed 20% rate we expect 80 paying users and 320 others, enough for a z test. Use that claimed rate to measure variation under the null."
+      },
+      {
+        "title": "Measure the fall in conversion",
+        "formula": "z=\\frac{\\hat p-p_0}{SE_0}",
+        "work": [
+          "z=\\frac{0.17-0.20}{0.02}",
+          "=\\frac{-0.03}{0.02}=-1.50"
+        ],
+        "why": "The negative sign tells us the sample rate is below the claimed rate. Its distance from 20% is 1.5 standard errors."
+      },
+      {
+        "title": "Find the left-tail p-value",
+        "formula": "p\\text{-value}=\\Phi(z)",
+        "work": [
+          "\\Phi(-1.50)=1-\\Phi(1.50)",
+          "=1-0.9332=0.0668"
+        ],
+        "why": "The table gives the area to the left of positive 1.50. By symmetry, the area below −1.50 equals the area above positive 1.50."
+      },
+      {
+        "title": "Make the decision",
+        "formula": "\\text{Reject } H_0 \\text{ if } p\\text{-value}\\le\\alpha",
+        "work": [
+          "0.0668>0.05",
+          "\\text{Fail to reject } H_0"
+        ],
+        "why": "A drop this large or larger has an approximate probability of 6.68% at the claimed rate. That is too common to meet our 5% rejection rule."
+      }
     ],
     "interpret": "There is insufficient evidence at the 5% level that the conversion rate has fallen below 20%."
   },
@@ -447,9 +747,51 @@
       ]
     ],
     "steps": [
-      "H₀ is σ² ≤ 16 and H₁ is σ² > 16. These are the variance versions of the 4 g standard deviation threshold.",
-      "Use 21 − 1 = 20 degrees of freedom. The sample variance is 6² = 36 g² and the boundary variance is 4² = 16 g².",
-      "χ² = 20 × 36 / 16 = 45. This exceeds 31.410, so reject H₀."
+      {
+        "title": "Convert the spreads to variances",
+        "formula": "\\text{variance}=(\\text{SD})^2",
+        "work": [
+          "s^2=6^2=36\\ \\mathrm{g}^2",
+          "\\sigma_0^2=4^2=16\\ \\mathrm{g}^2"
+        ],
+        "why": "The chi-square test compares variances. Square the sample standard deviation of 6 g and the reference standard deviation of 4 g."
+      },
+      {
+        "title": "Write the hypotheses",
+        "formula": "H_1\\colon \\sigma^2 > \\sigma_0^2",
+        "work": [
+          "H_0\\colon \\sigma^2 \\le 16",
+          "H_1\\colon \\sigma^2 > 16"
+        ],
+        "why": "A standard deviation above 4 g means a variance above 16 g². The word “exceeded” sends us to the right tail."
+      },
+      {
+        "title": "Find the degrees of freedom",
+        "formula": "df=n-1",
+        "work": [
+          "df=21-1=20"
+        ],
+        "why": "The sample variance measures spread around the sample mean. Estimating that mean uses one degree of freedom, leaving row 20 of the chi-square table."
+      },
+      {
+        "title": "Calculate the chi-square statistic",
+        "formula": "\\chi^2=\\frac{(n-1)s^2}{\\sigma_0^2}",
+        "work": [
+          "\\chi^2=\\frac{20\\times36}{16}",
+          "=\\frac{720}{16}=45"
+        ],
+        "why": "The sample variance is 2.25 times the reference variance. Multiplying this ratio by 20 gives a statistic we can compare with a chi-square cutoff for normal weights."
+      },
+      {
+        "title": "Make the decision",
+        "formula": "\\text{Reject } H_0 \\text{ if } \\chi^2>\\chi^2_{1-\\alpha,df}",
+        "work": [
+          "\\chi^2_{0.95,20}=31.410",
+          "45>31.410",
+          "\\text{Reject } H_0"
+        ],
+        "why": "Use the supplied upper 5% cutoff at 20 degrees of freedom. Our statistic passes it, so the spread appears larger than the 4 g target."
+      }
     ],
     "interpret": "The data provide evidence at the 5% level that the population standard deviation exceeds 4 g."
   },
@@ -504,9 +846,51 @@
       ]
     ],
     "steps": [
-      "H₀ is σ² = 16 and H₁ is σ² ≠ 16.",
-      "Use 16 − 1 = 15 degrees of freedom. Each tail gets 0.05 / 2 = 0.025.",
-      "χ² = 15 × 6.4 / 16 = 6. This is below the lower cutoff of 6.262, so reject H₀."
+      {
+        "title": "Write the hypotheses",
+        "formula": "H_1\\colon \\sigma^2 \\ne \\sigma_0^2",
+        "work": [
+          "H_0\\colon \\sigma^2 = 16",
+          "H_1\\colon \\sigma^2 \\ne 16"
+        ],
+        "why": "“Different” includes both a smaller and a larger variance. We need a cutoff on each side."
+      },
+      {
+        "title": "Find the degrees of freedom",
+        "formula": "df=n-1",
+        "work": [
+          "df=16-1=15"
+        ],
+        "why": "We sampled 16 packing times and estimated their mean. That leaves 15 degrees of freedom for the sample variance."
+      },
+      {
+        "title": "Find both cutoffs",
+        "formula": "\\text{Area per tail}=\\frac{\\alpha}{2}",
+        "work": [
+          "\\frac{0.05}{2}=0.025",
+          "L=\\chi^2_{0.025,15}=6.262",
+          "U=\\chi^2_{0.975,15}=27.488"
+        ],
+        "why": "Read the two supplied cutoffs for 15 degrees of freedom with 2.5% in each tail. The chi-square curve is asymmetric, so the cutoffs have different sizes."
+      },
+      {
+        "title": "Calculate the chi-square statistic",
+        "formula": "\\chi^2=\\frac{(n-1)s^2}{\\sigma_0^2}",
+        "work": [
+          "\\chi^2=\\frac{15\\times 6.4}{16}",
+          "=\\frac{96}{16}=6"
+        ],
+        "why": "The question already gives both variances in minutes squared. Use 6.4 and 16 directly in the ratio."
+      },
+      {
+        "title": "Make the decision",
+        "formula": "\\text{Reject } H_0 \\text{ if } \\chi^2\\notin[L,U]",
+        "work": [
+          "6<6.262",
+          "\\text{Reject } H_0"
+        ],
+        "why": "A result outside either limit is enough to reject H₀. Our statistic lies below the lower cutoff, which points to a smaller variance."
+      }
     ],
     "interpret": "At the 5% level, the sample provides evidence that the population variance differs from 16 min². The sample points toward less variability."
   },
@@ -562,9 +946,49 @@
       ]
     ],
     "steps": [
-      "H₀ is μ ≤ 6 and H₁ is μ > 6. A false alarm rejects a true null, a Type I error.",
-      "Missing a real increase means failing to reject a false null, a Type II error.",
-      "At μ = 7 the miss probability is β = 0.18. Power = 1 − 0.18 = 0.82."
+      {
+        "title": "Write the hypotheses",
+        "formula": "H_1\\colon \\mu > \\mu_0",
+        "work": [
+          "H_0\\colon \\mu \\le 6",
+          "H_1\\colon \\mu > 6"
+        ],
+        "why": "The alarm is meant to catch a true mean wait above 6 minutes. It sounds when the test rejects H₀."
+      },
+      {
+        "title": "Classify a false alarm",
+        "formula": "\\text{Type I}=\\text{reject a true }H_0",
+        "work": [
+          "\\mu\\le6,\\quad \\text{alarm sounds}",
+          "\\text{False alarm}=\\text{Type I}"
+        ],
+        "why": "If the mean wait is at most 6 minutes, H₀ is true. At the 6-minute boundary the chance of raising a false alarm is 5%."
+      },
+      {
+        "title": "Classify a missed increase",
+        "formula": "\\text{Type II}=\\text{miss a true }H_1",
+        "work": [
+          "\\mu=7>6,\\quad \\text{no alarm}",
+          "\\text{Miss}=\\text{Type II}"
+        ],
+        "why": "At a true mean of 7 minutes, H₀ is false. Silence means the test failed to reject that false null."
+      },
+      {
+        "title": "Find the miss probability",
+        "formula": "\\beta=P(\\text{miss}\\mid H_1\\text{ at }\\mu=7)",
+        "work": [
+          "\\beta=\\frac{18}{100}=0.18"
+        ],
+        "why": "Imagine 100 tests when the true mean is 7 minutes. We expect the alarm to stay silent about 18 times."
+      },
+      {
+        "title": "Calculate the power",
+        "formula": "\\text{Power}=1-\\beta",
+        "work": [
+          "1-0.18=0.82=82\\%"
+        ],
+        "why": "Each test either misses the increase or detects it. Subtracting the 18 misses from 100 leaves about 82 detections."
+      }
     ],
     "interpret": "If the true mean is 7 minutes, the test detects the increase about 82% of the time."
   }

@@ -82,3 +82,85 @@ test('diagram, chapter navigation, shuffle and 15 minute timer',t=>{
   id('timer').click();advance(840000);assert.ok(!id('timesUp').hidden);
   id('resetTimer').click();assert.equal(id('time').textContent,'15:00');
 });
+
+test('every worked step unfolds as formula, substitution, reasoning and final interpretation',t=>{
+  const {id,win,d}=app(t);
+  const questions=win.eval('pool');
+  for(const [i,q] of questions.entries()){
+    win.go(i);
+    assert.equal(id('walkthrough').textContent,'');
+    assert.equal(id('interpretation').textContent,'');
+    id('show').click();
+    assert.equal(id('show').getAttribute('aria-expanded'),'true');
+    assert.equal(id('stepNav').hidden,true);
+    const steps=d.querySelectorAll('#walkthrough .worked-step');
+    assert.equal(steps.length,q.steps.length);
+    steps.forEach((step,j)=>{
+      const source=q.steps[j], blocks=step.querySelectorAll('dd');
+      assert.ok(step.querySelector('h3').textContent.includes(source.title));
+      assert.deepEqual([...step.querySelectorAll('dt')].map(x=>x.textContent),['Formula','Plug in']);
+      assert.equal(blocks[0].querySelectorAll('math').length,1);
+      assert.equal(blocks[1].querySelectorAll('math').length,source.work.length);
+      assert.ok(step.querySelector('p').textContent.includes(source.why));
+    });
+    assert.equal(id('interpretation').textContent,q.interpret);
+    assert.equal(id('conclusion').hidden,false);
+    assert.equal(d.querySelectorAll('merror').length,0);
+    assert.equal(id('feedback').textContent,'');
+    id('show').click();
+    assert.ok(id('solution').hidden);
+    assert.equal(id('interpretation').textContent,'');
+    assert.equal(id('walkthrough').textContent,'');
+  }
+  assert.equal(win.eval('state.success.length'),0);
+});
+
+test('individual steps do not reveal future work or change any answers',t=>{
+  const {id,set,d,win}=app(t);
+  set(0,'0,60');id('submit').click();
+  const original=win.localStorage.getItem('inference-practice-v1');
+  id('show').click();id('single').click();
+  assert.equal(id('single').getAttribute('aria-pressed'),'true');
+  assert.ok(id('backStep').disabled);
+  const q=win.current();
+  for(let i=0;i<q.steps.length;i++){
+    const last=i===q.steps.length-1;
+    assert.equal(d.querySelectorAll('.worked-step').length,1);
+    assert.ok(id('walkthrough').querySelector('h3').textContent.includes(q.steps[i].title));
+    assert.equal(id('stepCount').textContent,'Step '+(i+1)+' of '+q.steps.length);
+    assert.equal(id('conclusion').hidden,!last);
+    assert.equal(id('interpretation').textContent,last?q.interpret:'');
+    assert.equal(id('forwardStep').disabled,last);
+    if(!last)id('forwardStep').click();
+  }
+  id('backStep').click();assert.ok(id('conclusion').hidden);
+  id('whole').click();assert.equal(d.querySelectorAll('.worked-step').length,q.steps.length);
+  id('toAnswers').click();assert.equal(d.activeElement,id('answer0'));
+  assert.equal(id('answer0').value,'0,60');
+  assert.equal(win.localStorage.getItem('inference-practice-v1'),original);
+  id('single').click();id('forwardStep').click();id('next').click();
+  assert.ok(id('solution').hidden);
+  id('show').click();assert.ok(id('backStep').disabled);
+  assert.equal(id('single').getAttribute('aria-pressed'),'true');
+});
+
+test('critical value lookups use the correct tail and table row',t=>{
+  const {id,win,d}=app(t);
+  const bank=win.eval('pool');
+  let total=0;
+  bank.forEach((q,index)=>{
+    win.go(index);
+    id('show').click();
+    const steps=d.querySelectorAll('.worked-step');
+    q.steps.forEach((s,i)=>{
+      if(!s.lookup)return;
+      const table=steps[i].querySelector('.cutoffs');
+      const hit=table.querySelector('td.hit');
+      assert.equal(Number(table.querySelector('thead .selected').textContent),s.lookup.tail);
+      assert.equal(hit.parentNode.querySelector('th').textContent,s.lookup.row==='z'?'z*':'t* · df '+s.lookup.row.slice(1));
+      assert.ok(steps[i].querySelector('dd:last-of-type').textContent.includes(hit.textContent),q.id);
+      total++;
+    });
+  });
+  assert.equal(total,20);
+});

@@ -59,7 +59,23 @@
 <div id="feedback" aria-live="polite"></div>
 <div class="actions"><button type="submit" class="primary" id="submit">Check answers<svg class="ico"><use href="#check"/></svg></button><button id="show" type="button" aria-controls="solution" aria-expanded="false">Show steps</button></div>
 </form>
-<div id="solution" hidden></div>
+<section id="solution" aria-labelledby="solutionTitle" hidden>
+  <div class="row">
+    <h2 id="solutionTitle">Worked solution</h2>
+    <div class="switch" role="group" aria-label="How to show the solution">
+      <button id="whole" aria-pressed="true">All steps</button>
+      <button id="single" aria-pressed="false">One at a time</button>
+    </div>
+  </div>
+  <div id="walkthrough"></div>
+  <div id="conclusion"><h3>Interpretation</h3><p id="interpretation"></p></div>
+  <div id="stepNav" class="row">
+    <button id="backStep" class="small" aria-label="Previous step"><svg class="ico flip"><use href="#arrow"/></svg></button>
+    <span id="stepCount" aria-live="polite"></span>
+    <button id="forwardStep">Next step<svg class="ico"><use href="#arrow"/></svg></button>
+  </div>
+  <button class="link" id="toAnswers">Back to answers</button>
+</section>
 </section>
 </div>
 <footer><span>Original practice questions · Chapters 7–9</span><span id="saveStatus">Progress saved on this device</span></footer>
